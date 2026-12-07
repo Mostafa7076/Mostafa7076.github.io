@@ -181,6 +181,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .chk small.fix{color:var(--warm)}
 #diagLog{font-family:ui-monospace,monospace;font-size:11px;direction:ltr;text-align:left;white-space:pre-wrap;color:#c9cfe6;background:rgba(0,0,0,.25);border-radius:8px;padding:8px;margin-top:10px;max-height:160px;overflow:auto}
 #diag footer{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+#shareHelp{top:70px;bottom:90px;left:50%;transform:translateX(-50%);width:min(500px,calc(100vw - 24px));display:flex;flex-direction:column;overflow:hidden}
+#shareHelp header{padding:12px 14px;font-weight:800;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+#shareHelp .body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.04);font-size:13px;line-height:1.8}
+.opt h4{font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.opt h4 em{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(74,222,128,.18);color:var(--ok)}
+.opt ol{padding-inline-start:18px;color:#d5dbef}
+.opt .btn{margin-top:8px;padding:7px 14px;font-size:13px}
+.note{font-size:12px;color:var(--warm);line-height:1.7}
 #reactbar{bottom:84px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:999px}
 #reactbar button{font-size:26px;width:46px;height:46px;border-radius:50%;transition:transform .12s,background .12s}
 #reactbar button:hover{transform:scale(1.25);background:rgba(255,255,255,.1)}
@@ -329,6 +338,23 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <footer><button class="btn white" id="diagRun" style="padding:7px 14px">إعادة الفحص</button><button class="btn line" id="diagCopy" style="padding:7px 14px">نسخ التقرير</button></footer>
   </div>
 
+  <div id="shareHelp" class="panel" hidden>
+    <header>📱 مشاركة شاشة الهاتف <button class="ib" style="width:30px;height:30px" id="shareHelpClose" aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>
+    <div class="body">
+      <p style="font-size:13px;color:var(--muted);line-height:1.8">متصفحات الهواتف (Chrome على أندرويد و Safari على آيفون) لا تسمح لأي موقع بالتقاط الشاشة. اختر إحدى هذه الطرق:</p>
+      <div class="opt"><h4>🎬 اعرض الفيديو من ملفات الهاتف <em>الأفضل جودةً</em></h4>
+        إذا كان الفلم محفوظاً على هاتفك، اختره مباشرة ويصل لصديقك بصوت وصورة كاملين.
+        <div><button class="btn white" id="shOptFile">اختر فيديو من الهاتف</button></div></div>
+      <div class="opt"><h4>⏺️ سجّل الشاشة ثم اعرض التسجيل</h4>
+        <ol><li>اسحب شريط الإشعارات للأسفل واضغط <b>مسجّل الشاشة</b> (Screen recorder).</li><li>سجّل ما تريد إظهاره ثم أوقف التسجيل.</li><li>ارجع هنا واضغط الزر بالأسفل واختر التسجيل من المعرض.</li></ol>
+        <div><button class="btn line" id="shOptRec">اختر التسجيل</button></div></div>
+      <div class="opt"><h4>📡 بث مباشر لشاشة الهاتف بتطبيق مساعد</h4>
+        يحتاج تطبيقاً لأن البث المباشر للشاشة يتطلب صلاحية من نظام أندرويد. ثبّت تطبيقاً مجانياً لبث الشاشة عبر الإنترنت (مثل <b>ScreenStream</b> من Google Play، وضع <b>Global</b>)، ثم أرسل لصديقك الرابط أو الرمز الذي يعطيك إياه عبر 💬 الدردشة هنا، وابقيا على المكالمة في هذا الموقع.</div>
+      <div class="opt"><h4>💻 شارك من الكمبيوتر</h4>
+        افتح نفس الرابط على الكمبيوتر وادخل بنفس الكود، فمشاركة الشاشة والتبويب مع الصوت تعمل هناك بالكامل.</div>
+      <p class="note">⚠️ تطبيقات مثل Netflix وShahid تمنع التقاط الشاشة، فتظهر سوداء مع أي طريقة مشاركة.</p>
+    </div>
+  </div>
   <div id="reactbar" class="panel" hidden></div>
 
   <nav class="dock glass" id="dock">
@@ -958,7 +984,7 @@ async function enterApp(){
   try { history.replaceState(null, '', location.pathname + '?room=' + S.code); } catch(e){}
   syncQ(); updateAVUI(); onMovieChanged(); drawPlaceholder();
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) $('#secBanner').hidden = false;
-  if (!navigator.mediaDevices?.getDisplayMedia){ $('#screenBtn').hidden = true; $('#phScreen').hidden = true; }
+  if (!navigator.mediaDevices?.getDisplayMedia){ $('#screenBtn').dataset.tip = 'مشاركة شاشة الهاتف'; }
   if (S.isHost) addSys('تم إنشاء الغرفة. أرسل الكود ' + S.code + ' لصديقك.');
 }
 
@@ -995,7 +1021,9 @@ setIc($('#playBtn'), 'play'); setIc($('#reactBtn'), 'smile'); setIc($('#chatBtn'
 setIc($('#fsBtn'), 'fs'); setIc($('#leaveBtn'), 'leave');
 EMOJIS.forEach(e => { const b = document.createElement('button'); b.textContent = e; b.onclick = () => sendReact(e); $('#reactbar').appendChild(b); });
 
-const PANELS = ['#settings', '#reactbar', '#chat', '#diag'];
+const PANELS = ['#settings', '#reactbar', '#chat', '#diag', '#shareHelp'];
+$('#shareHelpClose').onclick = () => $('#shareHelp').hidden = true;
+$('#shOptFile').onclick = $('#shOptRec').onclick = () => { $('#shareHelp').hidden = true; $('#fileIn').click(); };
 const togglePanel = id => { for (const p of PANELS) if (p !== id) $(p).hidden = true; $(id).hidden = !$(id).hidden; };
 $('#micBtn').onclick = toggleMic; $('#camBtn').onclick = toggleCam;
 $('#micSw').onclick = toggleMic; $('#camSw').onclick = toggleCam;
@@ -1012,7 +1040,7 @@ $('#chatClose').onclick = () => $('#chat').hidden = true;
 $('#chatForm').onsubmit = e => { e.preventDefault(); const x = $('#chatIn').value.trim(); if (!x) return; addChat(x, 'me'); send({t:'chat', x}); $('#chatIn').value = ''; };
 $('#fileBtn').onclick = $('#phFile').onclick = () => { if (!S.conn?.open) toast('ℹ️ سيبدأ البث لصديقك فور اتصاله'); $('#fileIn').click(); };
 $('#fileIn').onchange = e => { const f = e.target.files[0]; if (f) startFileShare(f); e.target.value = ''; };
-$('#screenBtn').onclick = $('#phScreen').onclick = startScreenShare;
+$('#screenBtn').onclick = $('#phScreen').onclick = () => navigator.mediaDevices?.getDisplayMedia ? startScreenShare() : togglePanel('#shareHelp');
 $('#stopBtn').onclick = () => stopShare(false);
 $('#playBtn').onclick = togglePlay;
 $('#seek').addEventListener('input', e => { seeking = true; const t = curTimes(); $('#timeTxt').textContent = fmt(e.target.value/1000 * t.d) + ' / ' + fmt(t.d); e.target.style.setProperty('--p', e.target.value/10 + '%'); });
