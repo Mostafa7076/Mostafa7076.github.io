@@ -342,6 +342,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <header>📱 مشاركة شاشة الهاتف <button class="ib" style="width:30px;height:30px" id="shareHelpClose" aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>
     <div class="body">
       <p style="font-size:13px;color:var(--muted);line-height:1.8">متصفحات الهواتف (Chrome على أندرويد و Safari على آيفون) لا تسمح لأي موقع بالتقاط الشاشة. اختر إحدى هذه الطرق:</p>
+      <div class="opt" id="shOptApp"><h4>📲 تطبيق سينما معاً لأندرويد <em>مشاركة الشاشة كاملة</em></h4>
+        نفس الموقع داخل تطبيق صغير (25 كيلوبايت) يضيف مشاركة شاشة الهاتف بالكامل مع صوت الهاتف — تماماً مثل الكمبيوتر. افتح أي تطبيق أو فيديو وصديقك يراه مباشرة، والمايك والكاميرا يبقيان شغّالين.
+        <ol><li>اضغط تحميل ثم افتح الملف <b>cinema.apk</b>.</li><li>إذا ظهر تنبيه، اسمح بـ <b>التثبيت من هذا المصدر</b> ثم ثبّت.</li><li>افتح التطبيق، ادخل الغرفة، واضغط زر مشاركة الشاشة ثم <b>ابدأ الآن</b>.</li></ol>
+        <div><a class="btn white" href="/cinema.apk" download="cinema.apk" style="text-decoration:none;display:inline-block">⬇️ تحميل التطبيق</a></div></div>
       <div class="opt"><h4>🎬 اعرض الفيديو من ملفات الهاتف <em>الأفضل جودةً</em></h4>
         إذا كان الفلم محفوظاً على هاتفك، اختره مباشرة ويصل لصديقك بصوت وصورة كاملين.
         <div><button class="btn white" id="shOptFile">اختر فيديو من الهاتف</button></div></div>
@@ -388,6 +392,133 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <input type="file" id="subIn" accept=".srt,.vtt" hidden>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+/* Android app bridge: the "سينما معاً" app exposes window.CinemaNative, which captures the
+   whole phone screen (MediaProjection) + phone audio. Here we turn it into a normal
+   getDisplayMedia() so the rest of the page works exactly like on a computer. */
+(function(){
+  const N = window.CinemaNative;
+  if (!N) return;
+  document.documentElement.classList.add('in-app');
+  try { if (N.capturing()) N.stopCapture(); } catch(_){}
+  const md = navigator.mediaDevices || (navigator.mediaDevices = {});
+  let pending = null, live = null;
+
+  function videoTrack(cap){
+    if (window.MediaStreamTrackGenerator && window.VideoFrame){
+      const gen = new MediaStreamTrackGenerator({kind:'video'}), w = gen.writable.getWriter();
+      cap.pump = async () => {
+        let seq = 0;
+        while (cap.on){
+          try {
+            const r = await fetch('/__cinema/frame?s=' + seq, {cache:'no-store'});
+            if (r.status !== 200){ await r.arrayBuffer().catch(()=>{}); continue; }
+            seq = +r.headers.get('X-Seq') || seq + 1;
+            const bmp = await createImageBitmap(await r.blob());
+            if (!cap.on){ bmp.close(); break; }
+            const f = new VideoFrame(bmp, {timestamp: Math.round(performance.now() * 1000)});
+            bmp.close();
+            await w.ready; await w.write(f);
+          } catch(e){ if (!cap.on) break; await new Promise(r => setTimeout(r, 50)); }
+        }
+      };
+      return gen;
+    }
+    // fallback: draw frames on a canvas and capture it
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+    cv.width = cap.w; cv.height = cap.h;
+    cap.pump = async () => {
+      let seq = 0;
+      while (cap.on){
+        try {
+          const r = await fetch('/__cinema/frame?s=' + seq, {cache:'no-store'});
+          if (r.status !== 200){ continue; }
+          seq = +r.headers.get('X-Seq') || seq + 1;
+          const bmp = await createImageBitmap(await r.blob());
+          if (cv.width !== bmp.width || cv.height !== bmp.height){ cv.width = bmp.width; cv.height = bmp.height; }
+          cx.drawImage(bmp, 0, 0); bmp.close();
+        } catch(e){ await new Promise(r => setTimeout(r, 50)); }
+      }
+    };
+    return cv.captureStream(30).getVideoTracks()[0];
+  }
+
+  function audioTrack(cap){
+    if (window.MediaStreamTrackGenerator && window.AudioData){
+      const gen = new MediaStreamTrackGenerator({kind:'audio'}), w = gen.writable.getWriter();
+      cap.apump = async () => {
+        let samples = 0;
+        while (cap.on){
+          try {
+            const buf = await (await fetch('/__cinema/audio', {cache:'no-store'})).arrayBuffer();
+            const n = buf.byteLength >> 2;
+            if (!n || !cap.on) continue;
+            const a = new AudioData({format:'s16', sampleRate:48000, numberOfChannels:2, numberOfFrames:n,
+              timestamp: Math.round(samples * 1e6 / 48000), data: buf.slice(0, n * 4)});
+            samples += n;
+            await w.ready; await w.write(a);
+          } catch(e){ if (!cap.on) break; await new Promise(r => setTimeout(r, 50)); }
+        }
+      };
+      return gen;
+    }
+    // fallback: schedule PCM chunks through WebAudio
+    const ac = new AudioContext({sampleRate:48000}), dst = ac.createMediaStreamDestination();
+    cap.ac = ac;
+    cap.apump = async () => {
+      let t = 0;
+      while (cap.on){
+        try {
+          const buf = await (await fetch('/__cinema/audio', {cache:'no-store'})).arrayBuffer();
+          const n = buf.byteLength >> 2; if (!n) continue;
+          const s = new Int16Array(buf, 0, n * 2), ab = ac.createBuffer(2, n, 48000);
+          const L = ab.getChannelData(0), R = ab.getChannelData(1);
+          for (let i = 0; i < n; i++){ L[i] = s[2*i] / 32768; R[i] = s[2*i+1] / 32768; }
+          const src = ac.createBufferSource(); src.buffer = ab; src.connect(dst);
+          t = Math.max(t, ac.currentTime + 0.06); src.start(t); t += n / 48000;
+        } catch(e){ await new Promise(r => setTimeout(r, 50)); }
+      }
+    };
+    return dst.stream.getAudioTracks()[0];
+  }
+
+  function finish(){
+    const cap = live; if (!cap) return;
+    live = null; cap.on = false;
+    try { cap.ac?.close(); } catch(_){}
+    cap.stream.getTracks().forEach(t => {
+      if (t.readyState === 'live'){ t._stop(); t.dispatchEvent(new Event('ended')); }
+    });
+  }
+
+  window.__cinemaCaptureStarted = (w, h, hasAudio) => {
+    const p = pending; pending = null;
+    if (!p){ N.stopCapture(); return; }
+    const cap = {on:true, w, h, hasAudio};
+    const tracks = [videoTrack(cap)];
+    if (hasAudio) tracks.push(audioTrack(cap));
+    cap.stream = new MediaStream(tracks);
+    tracks.forEach(t => { t._stop = t.stop.bind(t); t.stop = () => { t._stop(); if (live === cap){ finish(); N.stopCapture(); } }; });
+    live = cap;
+    cap.pump(); cap.apump && cap.apump();
+    p.resolve(cap.stream);
+  };
+  window.__cinemaCaptureFailed = reason => {
+    const p = pending; pending = null;
+    if (p) p.reject(new DOMException(reason === 'cancel' ? 'Permission denied' : 'Capture failed: ' + reason, reason === 'cancel' ? 'NotAllowedError' : 'AbortError'));
+    if (reason !== 'cancel' && typeof toast === 'function') toast('تعذّر بدء مشاركة الشاشة (' + reason + ')', 5000);
+  };
+  window.__cinemaCaptureStopped = () => { if (pending){ __cinemaCaptureFailed('stopped'); } finish(); };
+
+  md.getDisplayMedia = () => new Promise((resolve, reject) => {
+    if (pending) return reject(new DOMException('busy', 'InvalidStateError'));
+    if (live){ const old = live; finish(); N.stopCapture(); }
+    pending = {resolve, reject};
+    const q = (typeof S !== 'undefined' && S.quality) || '720';
+    N.startCapture(q === '1080' ? 1920 : q === '480' ? 960 : 1280);
+  });
+})();
+</script>
 <script>
 "use strict";
 /* ================== helpers ================== */
@@ -704,7 +835,8 @@ async function startScreenShare(){
   catch(e){ return; }
   stopShare(true);
   st.getVideoTracks().forEach(t => { t.contentHint = 'motion'; t.onended = () => { if (S.shareStream === st) stopShare(); }; });
-  if (!st.getAudioTracks().length) toast('ℹ️ لنقل الصوت اختر "تبويب" وفعّل "مشاركة الصوت"', 5000);
+  if (!st.getAudioTracks().length) toast(window.CinemaNative ? 'ℹ️ نقل صوت الهاتف يحتاج أندرويد 10 أو أحدث — صديقك يرى الصورة فقط' : 'ℹ️ لنقل الصوت اختر "تبويب" وفعّل "مشاركة الصوت"', 5000);
+  else if (window.CinemaNative) toast('📱 تتم مشاركة شاشة هاتفك — يمكنك فتح أي تطبيق الآن، وللإيقاف اضغط ⏹ أو "إيقاف المشاركة" في الإشعارات', 6000);
   movie.removeAttribute('src'); movie.srcObject = st; movie.muted = true; playSafe(movie);
   S.sharing = 'screen'; S.shareStream = st; S.sharer = 'me'; S.movieName = 'مشاركة الشاشة';
   send({t:'movieStart', name:S.movieName, kind:'screen'}); callMovie(); onMovieChanged();
@@ -1023,6 +1155,7 @@ EMOJIS.forEach(e => { const b = document.createElement('button'); b.textContent 
 
 const PANELS = ['#settings', '#reactbar', '#chat', '#diag', '#shareHelp'];
 $('#shareHelpClose').onclick = () => $('#shareHelp').hidden = true;
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) $('#shOptApp').hidden = true;
 $('#shOptFile').onclick = $('#shOptRec').onclick = () => { $('#shareHelp').hidden = true; $('#fileIn').click(); };
 const togglePanel = id => { for (const p of PANELS) if (p !== id) $(p).hidden = true; $(id).hidden = !$(id).hidden; };
 $('#micBtn').onclick = toggleMic; $('#camBtn').onclick = toggleCam;
