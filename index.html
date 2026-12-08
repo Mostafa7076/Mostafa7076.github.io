@@ -186,6 +186,14 @@ html.pip body *{visibility:hidden!important}
 html.pip #pipRemote,html.pip #pipRemote *{visibility:visible!important}
 html.pip #pipRemote{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;z-index:2147483647;margin:0}
 html.pip #remoteVid{width:100%;height:100%;object-fit:cover}
+#yt{position:absolute;inset:0;z-index:2;background:#000}
+#yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ytPanel{bottom:84px;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 24px));padding:16px;display:flex;flex-direction:column;gap:10px}
+#ytPanel h3{font-size:15px;font-weight:800}
+#ytPanel p{font-size:13px;color:var(--muted);line-height:1.7}
+#ytForm{display:flex;gap:8px}
+#ytErr{font-size:12.5px;color:#ff9b9b;min-height:1em}
+.msg .ytgo{display:block;margin-top:6px;padding:5px 12px;border-radius:9px;background:#fff;color:#1a2244;font-weight:800;font-size:12.5px}
 #shareHelp header{padding:12px 14px;font-weight:800;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 #shareHelp .body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .opt{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.04);font-size:13px;line-height:1.8}
@@ -268,11 +276,12 @@ html.pip #remoteVid{width:100%;height:100%;object-fit:cover}
     <div id="screenObj">
       <div class="f">
         <video id="movie" playsinline></video>
+        <div id="yt" hidden></div>
         <div id="ph">
           <div class="big" id="phTitle">بانتظار صديقك…</div>
           <div class="code" id="phCode">------</div>
           <div class="muted" id="phSub">أرسل له الكود أو الرابط من البطاقة بالأعلى</div>
-          <div class="acts"><button class="btn white" id="phFile">🎬 اختر فلماً</button><button class="btn line" id="phScreen">🖥️ شارك الشاشة</button></div>
+          <div class="acts"><button class="btn white" id="phFile">🎬 اختر فلماً</button><button class="btn line" id="phYt">▶️ يوتيوب معاً</button><button class="btn line" id="phScreen">🖥️ شارك الشاشة</button></div>
         </div>
         <div id="subtitle"></div>
       </div>
@@ -364,6 +373,13 @@ html.pip #remoteVid{width:100%;height:100%;object-fit:cover}
     </div>
   </div>
   <div id="reactbar" class="panel" hidden></div>
+  <div id="ytPanel" class="panel" hidden>
+    <h3>▶️ شاهدا يوتيوب معاً</h3>
+    <p>الصق رابط أي فيديو من يوتيوب. يشتغل عندكما في نفس اللحظة بجودة يوتيوب الكاملة، وأي تشغيل أو إيقاف أو تقديم من أحدكما يصير عند الاثنين.</p>
+    <form id="ytForm"><input class="inp" id="ytIn" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…"><button class="btn white" type="submit">شغّل</button></form>
+    <div><button class="btn line" id="ytPaste" type="button" style="padding:7px 14px">📋 لصق الرابط</button></div>
+    <div id="ytErr"></div>
+  </div>
 
   <nav class="dock glass" id="dock">
     <button class="ib" id="micBtn" data-tip="المايك (M)"></button>
@@ -371,6 +387,7 @@ html.pip #remoteVid{width:100%;height:100%;object-fit:cover}
     <button class="ib" id="setBtn" data-tip="الإعدادات"></button>
     <span class="sep"></span>
     <button class="ib" id="fileBtn" data-tip="اعرض فلماً من جهازك"></button>
+    <button class="ib" id="ytBtn" data-tip="يوتيوب معاً"></button>
     <button class="ib" id="screenBtn" data-tip="شارك الشاشة / تبويب"></button>
     <button class="ib off" id="stopBtn" data-tip="إيقاف العرض" hidden></button>
     <span class="sep"></span>
@@ -539,6 +556,7 @@ const P = {
   mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
   cam:'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
   slash:'<line x1="2" x2="22" y1="2" y2="22"/>',
+  yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
   film:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/>',
   screen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
   stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
@@ -758,6 +776,7 @@ function setupConn(c){
     addSys('اتصل صديقك ✨');
     if (!S.isHost){ startAVCall(); }
     if (S.sharing && S.shareStream){ send({t:'movieStart', name:S.movieName, kind:S.sharing}); callMovie(); }
+    else if (S.sharing === 'yt' && S.yt) send({t:'movieStart', kind:'yt', id:S.yt.id, c:ytTime(), p:ytPlaying(), name:S.movieName});
     drawPlaceholder();
   });
   c.on('data', onData);
@@ -804,17 +823,26 @@ function onData(m){
     case 'chat': addChat(String(m.x || '').slice(0, 500), 'them'); break;
     case 'react': if (EMOJIS.includes(m.e)) spawnReact(m.e, 'them'); break;
     case 'movieStart':
+      if (m.kind === 'yt'){
+        if (!/^[\w-]{11}$/.test(m.id || '')) break;
+        ytOpen(m.id, +m.c || 0, !!m.p, 'them');
+        toast(`▶️ ${S.remoteName} شغّل فيديو يوتيوب`); break;
+      }
       if (S.sharing) stopShare(true);
+      if (S.yt) ytClose();
       S.sharer = 'them'; S.movieName = String(m.name || '').slice(0, 120);
       S.remoteState = {p:true, c:0, d:0, kind:m.kind === 'screen' ? 'screen' : 'file', at:performance.now()};
       toast(`🎬 ${S.remoteName} يعرض${m.kind === 'screen' ? ' شاشته' : ': ' + S.movieName}`); onMovieChanged(); break;
-    case 'movieStop': if (S.sharer === 'them'){ clearMovie(); toast('انتهى العرض'); } break;
+    case 'movieStop':
+      if (S.yt && S.sharer === 'me'){ stopShare(true); toast(`${S.remoteName} أوقف فيديو يوتيوب`); break; }
+      if (S.sharer === 'them'){ clearMovie(); toast('انتهى العرض'); } break;
     case 'state': if (S.sharer === 'them') S.remoteState = {p:!!m.p, c:+m.c || 0, d:+m.d || 0, kind:m.kind === 'screen' ? 'screen' : 'file', at:performance.now()}; break;
     case 'cmd':
       if (S.sharing !== 'file') break;
       if (m.a === 'toggle'){ movie.paused ? movie.play() : movie.pause(); toast(`${S.remoteName} ${movie.paused ? 'أوقف' : 'شغّل'} الفلم`, 1600); }
       if (m.a === 'seek' && isFinite(m.v)){ movie.currentTime = clamp(+m.v, 0, movie.duration || 0); toast(`${S.remoteName} قدّم إلى ${fmt(m.v)}`, 1600); }
       broadcastState(); break;
+    case 'yt': ytOnMsg(m); break;
     case 'sub': showSub(String(m.x || '').slice(0, 400)); break;
   }
 }
@@ -861,6 +889,7 @@ function callMovie(){
   whenConnected(call, () => tune(call, MOVIE_BR, 320e3, S.sharing === 'screen' ? 'maintain-resolution' : 'balanced'));
 }
 function stopShare(silent){
+  if (S.yt) ytClose();
   try { S.movieOut?.close(); } catch(_){} S.movieOut = null;
   if (S.sharing === 'screen') S.shareStream?.getTracks().forEach(t => t.stop());
   if (S.sharing){ movie.pause(); movie.srcObject = null; movie.removeAttribute('src'); movie.load(); }
@@ -872,6 +901,7 @@ function stopShare(silent){
 }
 function onMovieCall(call){
   if (S.sharing) stopShare(true);
+  if (S.yt) ytClose();
   try { S.movieIn?.close(); } catch(_){}
   S.movieIn = call;
   call.answer(undefined, {sdpTransform:stereoSdp});
@@ -884,11 +914,12 @@ function onMovieCall(call){
   call.on('close', () => { if (S.movieIn === call){ S.movieIn = null; } });
 }
 function clearMovie(){
+  if (S.yt) ytClose();
   try { S.movieIn?.close(); } catch(_){} S.movieIn = null;
   movie.pause(); movie.srcObject = null; movie.removeAttribute('src'); movie.load();
   S.sharer = null; showSub(''); onMovieChanged();
 }
-function broadcastState(){ if (S.sharer === 'me') send({t:'state', p:!movie.paused, c:movie.currentTime, d:S.sharing === 'file' ? (movie.duration || 0) : 0, kind:S.sharing}); }
+function broadcastState(){ if (S.sharer === 'me' && !S.yt) send({t:'state', p:!movie.paused, c:movie.currentTime, d:S.sharing === 'file' ? (movie.duration || 0) : 0, kind:S.sharing}); }
 ['play','pause','seeked'].forEach(ev => movie.addEventListener(ev, broadcastState));
 setInterval(broadcastState, 1000);
 
@@ -897,19 +928,23 @@ function onMovieChanged(){
   $('#stopBtn').hidden = S.sharer !== 'me';
   const np = $('#nowPlaying'); np.hidden = !has;
   np.textContent = has ? (S.sharer === 'me' ? '🎬 أنت تعرض: ' : `🎬 ${S.remoteName} يعرض: `) + S.movieName : '';
-  const canCtl = has && (S.sharer === 'me' ? S.sharing === 'file' : S.remoteState.kind !== 'screen');
+  const canCtl = has && (S.yt ? true : S.sharer === 'me' ? S.sharing === 'file' : S.remoteState.kind !== 'screen');
+  $('#stopBtn').hidden = !(S.sharer === 'me' || S.yt);
   $('#playBtn').disabled = !canCtl; $('#seek').disabled = !canCtl;
   setScreenTexture(has);
 }
 function togglePlay(){
+  if (S.yt){ if (!S.yt.ready) return; const p = !ytPlaying(), c = ytTime(); S.yt.localAt = ytNow(); ytApply(p, c); send({t:'yt', p, c}); return; }
   if (S.sharer === 'me' && S.sharing === 'file'){ movie.paused ? movie.play() : movie.pause(); }
   else if (S.sharer === 'them' && S.remoteState.kind !== 'screen'){ send({t:'cmd', a:'toggle'}); S.remoteState.p = !S.remoteState.p; S.remoteState.at = performance.now(); }
 }
 function seekTo(t){
+  if (S.yt){ if (!S.yt.ready) return; const p = ytPlaying(); S.yt.localAt = ytNow(); ytApply(p, t, true); send({t:'yt', p, c:t}); return; }
   if (S.sharer === 'me' && S.sharing === 'file') movie.currentTime = clamp(t, 0, movie.duration || 0);
   else if (S.sharer === 'them' && S.remoteState.kind !== 'screen'){ send({t:'cmd', a:'seek', v:t}); S.remoteState.c = t; S.remoteState.at = performance.now(); }
 }
 function curTimes(){
+  if (S.yt){ let d = 0; try { d = S.yt.ready ? S.yt.player.getDuration() || 0 : 0; } catch(_){} return {c:ytTime(), d, p:S.yt.ready ? ytPlaying() : !!S.yt.want.p}; }
   if (S.sharer === 'me' && S.sharing === 'file') return {c:movie.currentTime, d:movie.duration || 0, p:!movie.paused};
   if (S.sharer === 'them'){ const r = S.remoteState; const c = r.p ? r.c + (performance.now() - r.at)/1000 : r.c; return {c:Math.min(c, r.d || c), d:r.d, p:r.p}; }
   return {c:0, d:0, p:false};
@@ -928,6 +963,128 @@ function uiTick(){
 }
 setInterval(uiTick, 250);
 
+
+/* ================== YouTube together ==================
+   Both people load the same video from YouTube; only play/pause/seek messages travel.
+   Either side can control. The person who started it sends a heartbeat to fix drift. */
+function ytParse(s){
+  s = String(s || '').trim();
+  if (/^[\w-]{11}$/.test(s)) return {id:s, t:0};
+  const found = s.match(/(?:https?:\/\/)?(?:[\w-]+\.)?(?:youtube\.com|youtu\.be|youtube-nocookie\.com)\/\S+/i);
+  if (!found) return null;
+  let u; try { u = new URL(/^https?:/i.test(found[0]) ? found[0] : 'https://' + found[0]); } catch(e){ return null; }
+  const h = u.hostname.replace(/^(www|m|music)\./, '');
+  let id = h === 'youtu.be' ? u.pathname.slice(1, 12) : (u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live|v)\/([\w-]{11})/) || [])[1]);
+  if (!id || !/^[\w-]{11}$/.test(id)) return null;
+  const tp = u.searchParams.get('t') || u.searchParams.get('start') || '';
+  const m = tp.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+  return {id, t: m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0};
+}
+let ytApi = null;
+function loadYTApi(){
+  if (window.YT && YT.Player) return Promise.resolve();
+  if (!ytApi) ytApi = new Promise((res, rej) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { try { prev && prev(); } catch(_){} res(); };
+    const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api';
+    sc.onerror = () => { ytApi = null; rej(new Error('yt')); };
+    document.head.appendChild(sc);
+    setTimeout(() => rej(new Error('timeout')), 15000);
+  });
+  return ytApi;
+}
+const ytNow = () => performance.now();
+function ytStart(id, t){
+  if (!S.conn?.open) toast('ℹ️ سيشتغل عند صديقك فور اتصاله');
+  ytOpen(id, t, true, 'me');
+  send({t:'movieStart', kind:'yt', id, c:t, p:true, name:'YouTube'});
+}
+async function ytOpen(id, c, p, by){
+  if (S.sharing) stopShare(true);
+  if (S.sharer === 'them') clearMovie();
+  if (S.yt) ytClose();
+  const y = S.yt = {id, player:null, ready:false, quietUntil:0, localAt:0, lastFix:0, want:{p, c, at:ytNow()}, lastT:c, lastW:ytNow()};
+  S.sharer = by; S.sharing = by === 'me' ? 'yt' : null; S.movieName = 'YouTube';
+  S.remoteState = {p, c, d:0, kind:'yt', at:ytNow()};
+  const box = $('#yt'); box.innerHTML = '<div id="ytHost"></div>'; box.hidden = false;
+  onMovieChanged();
+  try { await loadYTApi(); } catch(e){ if (S.yt === y){ toast('⚠️ تعذّر تحميل يوتيوب — تحقّق من الإنترنت', 5000); } return; }
+  if (S.yt !== y) return;
+  y.player = new YT.Player('ytHost', { videoId:id, width:'100%', height:'100%',
+    playerVars:{ start:Math.floor(c), autoplay:0, playsinline:1, rel:0, fs:0, modestbranding:1, origin:location.origin },
+    events:{
+      onReady: () => {
+        if (S.yt !== y) return;
+        y.ready = true;
+        try { y.player.setVolume(Math.round(+$('#vol').value * 100)); const d = y.player.getVideoData(); if (d && d.title){ S.movieName = d.title; onMovieChanged(); } } catch(_){}
+        const w = y.want; ytApply(w.p, w.c + (w.p ? (ytNow() - w.at) / 1000 : 0), true);
+      },
+      onStateChange: e => ytOnState(y, e.data),
+      onError: e => {
+        if (S.yt !== y) return;
+        const k = e.data;
+        toast([101, 150, 152, 153].includes(k) ? '⚠️ صاحب هذا الفيديو منع تشغيله خارج يوتيوب — جرّب فيديو آخر' : k === 100 ? '⚠️ الفيديو غير موجود أو خاص' : '⚠️ تعذّر تشغيل الفيديو (' + k + ')', 6000);
+      }
+    }});
+}
+function ytClose(){
+  const y = S.yt; if (!y) return;
+  S.yt = null;
+  try { y.player && y.player.destroy(); } catch(_){}
+  $('#yt').innerHTML = ''; $('#yt').hidden = true;
+  if (S.sharing === 'yt') S.sharing = null;
+}
+function ytTime(){ const y = S.yt; if (!y) return 0; try { return y.ready ? y.player.getCurrentTime() || 0 : y.want.c; } catch(_){ return 0; } }
+function ytState(){ try { return S.yt.player.getPlayerState(); } catch(_){ return -1; } }
+function ytPlaying(){ const st = ytState(); return st === 1 || st === 3; }
+function ytApply(p, c, force){
+  const y = S.yt; if (!y) return;
+  y.want = {p, c, at:ytNow()};
+  if (!y.ready) return;
+  y.quietUntil = ytNow() + 1500;
+  const pl = y.player;
+  try {
+    if (force || Math.abs(ytTime() - c) > 1.2) pl.seekTo(c, true);
+    if (p){
+      pl.playVideo();
+      setTimeout(() => { if (S.yt === y && y.want.p && ![1, 3].includes(ytState())) $('#tapToPlay').hidden = false; }, 2500);
+    } else pl.pauseVideo();
+  } catch(_){}
+  y.lastT = c; y.lastW = ytNow();
+}
+function ytSend(hb){ if (!S.yt?.ready) return; send({t:'yt', p:ytPlaying(), c:ytTime(), hb:hb ? 1 : 0}); }
+function ytOnState(y, st){
+  if (S.yt !== y) return;
+  if (st === 1) $('#tapToPlay').hidden = true;
+  if (ytNow() < y.quietUntil) return;
+  if (st === 1 || st === 2){ y.localAt = ytNow(); ytSend(false); }
+}
+function ytOnMsg(m){
+  const y = S.yt; if (!y) return;
+  const p = !!m.p, c = Math.max(0, (+m.c || 0) + (p ? 0.15 : 0));
+  if (!y.ready){ y.want = {p, c, at:ytNow()}; return; }
+  if (m.hb){
+    const now = ytNow();
+    if (now - y.localAt < 2500 || now - y.lastFix < 6000 || ytState() === 3) return; // own change in flight / buffering / just fixed
+    if (ytPlaying() !== p || Math.abs(ytTime() - c) > 1.5){ y.lastFix = now; ytApply(p, c); }
+    return;
+  }
+  const wasP = ytPlaying(), moved = Math.abs(ytTime() - c) > 2;
+  ytApply(p, c);
+  if (p !== wasP) toast(`${S.remoteName} ${p ? 'شغّل' : 'أوقف'} الفيديو`, 1600);
+  else if (moved) toast(`${S.remoteName} انتقل إلى ${fmt(c)}`, 1600);
+}
+// seeks made with YouTube's own controls have no event: detect jumps
+setInterval(() => {
+  const y = S.yt; if (!y?.ready) return;
+  const t = ytTime(), now = ytNow(), st = ytState();
+  let rate = 1; try { rate = y.player.getPlaybackRate() || 1; } catch(_){}
+  const exp = y.lastT + (st === 1 ? (now - y.lastW) / 1000 * rate : 0);
+  if (Math.abs(t - exp) > 2 && now > y.quietUntil && st !== 3){ y.localAt = now; ytSend(false); }
+  y.lastT = t; y.lastW = now;
+}, 500);
+setInterval(() => { if (S.yt && S.sharer === 'me') ytSend(true); }, 4000);
+
 /* ================== subtitles ================== */
 const tsec = s => { const p = s.replace(',', '.').split(':').map(Number); return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p[0]*60 + p[1]; };
 function parseSubs(txt){
@@ -945,7 +1102,10 @@ function showSub(x){ const el = $('#subtitle'); el.textContent = ''; if (x){ con
 function addChat(text, who){
   const d = document.createElement('div'); d.className = 'msg ' + who;
   const sm = document.createElement('small'); sm.textContent = who === 'me' ? 'أنت' : S.remoteName; d.appendChild(sm);
-  d.appendChild(document.createTextNode(text)); $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9;
+  d.appendChild(document.createTextNode(text));
+  const yl = ytParse(text);
+  if (yl){ const b = document.createElement('button'); b.className = 'ytgo'; b.textContent = '▶️ شاهداه معاً هنا'; b.onclick = () => ytStart(yl.id, yl.t); d.appendChild(b); }
+  $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9;
   if (who === 'them' && $('#chat').hidden){ S.unread++; $('#unread').textContent = S.unread; $('#unread').hidden = false; toast(`💬 ${S.remoteName}: ${text.slice(0, 60)}`); }
 }
 function addSys(text){ const d = document.createElement('div'); d.className = 'msg sys'; d.textContent = text; $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; }
@@ -1092,7 +1252,8 @@ async function runDiag(){
     else add(['connected', 'completed'].includes(av.ice) ? 'ok' : 'bad', 'مكالمة الصوت والصورة', `الحالة: ${av.state}` + (av.rtt != null ? ` · ${Math.round(av.rtt * 1000)}ms` : '') + (av.inV ? ` · تستقبل ${av.inV.w}×${av.inV.h} @${av.inV.fps}fps` : ''),
       ['connected', 'completed'].includes(av.ice) ? (av.outV?.lim && av.outV.lim !== 'none' ? 'الجودة مخفّضة بسبب: ' + (av.outV.lim === 'bandwidth' ? 'سرعة الإنترنت' : av.outV.lim === 'cpu' ? 'ضغط على المعالج' : av.outV.lim) : '') : 'الشبكة تمنع الاتصال المباشر (جدار ناري/NAT). جرّبا شبكة أخرى.');
   }
-  if (S.sharer === 'me'){
+  if (S.yt) add(S.yt.ready ? 'ok' : 'warn', 'يوتيوب معاً', S.yt.ready ? (S.movieName + ' · ' + fmt(ytTime())) : 'جارٍ التحميل…', '');
+  else if (S.sharer === 'me'){
     const sv = S.shareStream?.getVideoTracks()[0];
     add(sv && sv.readyState === 'live' ? 'ok' : 'bad', 'ما تعرضه أنت', S.sharing === 'screen' ? 'مشاركة شاشة' : 'ملف: ' + S.movieName, sv?.readyState === 'live' ? '' : 'المشاركة توقفت — اضغط زر الشاشة مرة أخرى.');
     if (S.sharing === 'screen' && !S.shareStream?.getAudioTracks().length) add('warn', 'لا يوجد صوت مع مشاركة الشاشة', '', 'لنقل الصوت: اختر "تبويب Chrome" وفعّل "مشاركة صوت التبويب".');
@@ -1160,12 +1321,12 @@ document.querySelectorAll('#lobbySeg button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#lobbySeg button').forEach(x => x.classList.toggle('on', x === b)); $('#lobbyQ').value = b.dataset.q; });
 
 // dock icons
-setIc($('#setBtn'), 'set'); setIc($('#fileBtn'), 'film'); setIc($('#screenBtn'), 'screen'); setIc($('#stopBtn'), 'stop');
+setIc($('#setBtn'), 'set'); setIc($('#fileBtn'), 'film'); setIc($('#ytBtn'), 'yt'); setIc($('#screenBtn'), 'screen'); setIc($('#stopBtn'), 'stop');
 setIc($('#playBtn'), 'play'); setIc($('#reactBtn'), 'smile'); setIc($('#chatBtn'), 'chat');
 setIc($('#fsBtn'), 'fs'); setIc($('#leaveBtn'), 'leave');
 EMOJIS.forEach(e => { const b = document.createElement('button'); b.textContent = e; b.onclick = () => sendReact(e); $('#reactbar').appendChild(b); });
 
-const PANELS = ['#settings', '#reactbar', '#chat', '#diag', '#shareHelp'];
+const PANELS = ['#settings', '#reactbar', '#chat', '#diag', '#shareHelp', '#ytPanel'];
 $('#shareHelpClose').onclick = () => $('#shareHelp').hidden = true;
 if (/iPhone|iPad|iPod/.test(navigator.userAgent)) $('#shOptApp').hidden = true;
 $('#shOptFile').onclick = $('#shOptRec').onclick = () => { $('#shareHelp').hidden = true; $('#fileIn').click(); };
@@ -1186,11 +1347,22 @@ $('#chatForm').onsubmit = e => { e.preventDefault(); const x = $('#chatIn').valu
 $('#fileBtn').onclick = $('#phFile').onclick = () => { if (!S.conn?.open) toast('ℹ️ سيبدأ البث لصديقك فور اتصاله'); $('#fileIn').click(); };
 $('#fileIn').onchange = e => { const f = e.target.files[0]; if (f) startFileShare(f); e.target.value = ''; };
 $('#screenBtn').onclick = $('#phScreen').onclick = () => navigator.mediaDevices?.getDisplayMedia ? startScreenShare() : togglePanel('#shareHelp');
-$('#stopBtn').onclick = () => stopShare(false);
+$('#stopBtn').onclick = () => { if (S.yt && S.sharer === 'them'){ send({t:'movieStop'}); clearMovie(); } else stopShare(false); };
+$('#ytBtn').onclick = $('#phYt').onclick = () => { togglePanel('#ytPanel'); $('#ytErr').textContent = ''; if (!$('#ytPanel').hidden) $('#ytIn').focus(); };
+$('#ytForm').onsubmit = e => {
+  e.preventDefault();
+  const r = ytParse($('#ytIn').value);
+  if (!r){ $('#ytErr').textContent = 'هذا ليس رابط فيديو يوتيوب — انسخ الرابط من زر "مشاركة" في يوتيوب'; return; }
+  $('#ytPanel').hidden = true; $('#ytIn').value = ''; ytStart(r.id, r.t);
+};
+$('#ytPaste').onclick = async () => {
+  try { const x = await navigator.clipboard.readText(); $('#ytIn').value = x; if (ytParse(x)) $('#ytForm').requestSubmit(); else $('#ytErr').textContent = 'الحافظة لا تحتوي رابط يوتيوب'; }
+  catch(e){ $('#ytErr').textContent = 'المتصفح لم يسمح باللصق — اضغط مطوّلاً على الخانة واختر لصق'; $('#ytIn').focus(); }
+};
 $('#playBtn').onclick = togglePlay;
 $('#seek').addEventListener('input', e => { seeking = true; const t = curTimes(); $('#timeTxt').textContent = fmt(e.target.value/1000 * t.d) + ' / ' + fmt(t.d); e.target.style.setProperty('--p', e.target.value/10 + '%'); });
 $('#seek').addEventListener('change', e => { seeking = false; seekTo(e.target.value/1000 * curTimes().d); });
-$('#vol').addEventListener('input', e => { movie.volume = +e.target.value; e.target.style.setProperty('--p', e.target.value*100 + '%'); }); $('#vol').style.setProperty('--p', '100%');
+$('#vol').addEventListener('input', e => { movie.volume = +e.target.value; try { S.yt?.ready && S.yt.player.setVolume(Math.round(e.target.value * 100)); } catch(_){} e.target.style.setProperty('--p', e.target.value*100 + '%'); }); $('#vol').style.setProperty('--p', '100%');
 $('#voiceVol').addEventListener('input', e => { remoteVid.volume = +e.target.value; e.target.style.setProperty('--p', e.target.value*100 + '%'); }); $('#voiceVol').style.setProperty('--p', '100%');
 $('#fsBtn').onclick = () => setTheatre(!$('#app').classList.contains('theatre'));
 const leave = () => { if (!confirm('مغادرة الغرفة؟')) return; S.left = true; stopShare(false);
@@ -1208,7 +1380,7 @@ $('#codeChip').onclick = async () => {
   try { await navigator.clipboard.writeText(link); toast('📋 تم نسخ ' + (link === S.code ? 'الكود' : 'رابط الدعوة')); } catch(e){ toast('الكود: ' + S.code); }
 };
 $('#secClose').onclick = () => $('#secBanner').hidden = true;
-$('#tapToPlay').onclick = () => { $('#tapToPlay').hidden = true; getAC().resume?.(); remoteVid.play().catch(() => {}); if (S.sharer) movie.play().catch(() => {}); };
+$('#tapToPlay').onclick = () => { $('#tapToPlay').hidden = true; getAC().resume?.(); remoteVid.play().catch(() => {}); if (S.sharer) movie.play().catch(() => {}); try { S.yt?.ready && S.yt.want.p && S.yt.player.playVideo(); } catch(_){} };
 addEventListener('keydown', e => {
   if ($('#app').hidden || e.target.matches('input,select,textarea,[role=switch]')) return;
   const k = e.key.toLowerCase();
