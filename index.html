@@ -493,6 +493,7 @@ html.shield #shieldNote{display:grid}
   <div id="moreMenu" class="panel" hidden>
     <h3>✨ ماذا تريدان؟</h3>
     <button class="mi" id="miIg">📱 ريلز معاً<small>انستغرام وشورتس، قلّبا معاً</small></button>
+    <button class="mi" id="miMyReels">📲 شارك ريلز حسابي<small>صديقك يرى ريلز انستغرام حسابك</small></button>
     <button class="mi" id="miGame">🎮 ألعاب معاً<small>العبا ضد بعض</small></button>
     <button class="mi" id="miYt">▶️ يوتيوب<small>بحث وتشغيل معاً</small></button>
     <button class="mi" id="miPet">🐾 حيواننا الأليف<small>اعتنيا به معاً</small></button>
@@ -502,6 +503,7 @@ html.shield #shieldNote{display:grid}
   <div id="extPanel" class="panel" hidden>
     <h3 id="extTitle"></h3>
     <p id="extHelp"></p>
+    <button class="btn line" id="extMyReels" type="button" style="width:100%;margin-bottom:10px">📲 شارك ريلز حسابي في انستغرام</button>
     <form id="extForm" style="display:flex;gap:8px"><input class="inp" id="extIn" autocomplete="off" dir="ltr"><button class="btn white" type="submit">افتح</button></form>
     <div id="extErr" style="font-size:12.5px;color:#ff9b9b;min-height:1em"></div>
   </div>
@@ -1065,7 +1067,7 @@ function onData(m){
       if (S.yt) ytClose();
       S.sharer = 'them'; S.movieName = String(m.name || '').slice(0, 120);
       S.remoteState = {p:true, c:0, d:0, kind:m.kind === 'screen' ? 'screen' : 'file', at:performance.now()};
-      toast(`🎬 ${S.remoteName} يعرض${m.kind === 'screen' ? ' شاشته' : ': ' + S.movieName}`); onMovieChanged(); break;
+      toast(S.movieName.startsWith('📲') ? `📲 ${S.remoteName} يشاركك ريلز حسابه في انستغرام` : `🎬 ${S.remoteName} يعرض${m.kind === 'screen' ? ' شاشته' : ': ' + S.movieName}`); onMovieChanged(); break;
     case 'movieStop':
       if ((S.yt || S.ext) && S.sharer === 'me'){ stopShare(true); toast(`${S.remoteName} أغلق العرض`); break; }
       if (S.sharer === 'them'){ clearMovie(); toast('انتهى العرض'); } break;
@@ -1104,19 +1106,40 @@ async function startFileShare(file){
   send({t:'movieStart', name:S.movieName, kind:'file'}); callMovie(); onMovieChanged(); broadcastState();
   toast('🎬 بدأ العرض: ' + S.movieName);
 }
-async function startScreenShare(){
-  if (!navigator.mediaDevices?.getDisplayMedia){ toast('مشاركة الشاشة غير مدعومة على هذا الجهاز'); return; }
+async function startScreenShare(name){
+  if (!navigator.mediaDevices?.getDisplayMedia){ toast('مشاركة الشاشة غير مدعومة على هذا الجهاز'); return false; }
   let st;
   try { st = await navigator.mediaDevices.getDisplayMedia({ video:{frameRate:{ideal:30}, width:{ideal:1920}, height:{ideal:1080}},
     audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}, systemAudio:'include' }); }
-  catch(e){ return; }
+  catch(e){ return false; }
   stopShare(true);
   st.getVideoTracks().forEach(t => { t.contentHint = 'motion'; t.onended = () => { if (S.shareStream === st) stopShare(); }; });
   if (!st.getAudioTracks().length) toast(window.CinemaNative ? 'ℹ️ نقل صوت الهاتف يحتاج أندرويد 10 أو أحدث — صديقك يرى الصورة فقط' : 'ℹ️ لنقل الصوت اختر "تبويب" وفعّل "مشاركة الصوت"', 5000);
-  else if (window.CinemaNative) toast('📱 تتم المشاركة — افتح التطبيق أو الفيديو وابقَ فيه، وسينما تظهر نافذة صغيرة فوقه فيها كاميرا صديقك. للإيقاف: ⏹ أو "إيقاف المشاركة" في الإشعارات', 7000);
+  else if (window.CinemaNative && !name) toast('📱 تتم المشاركة — افتح التطبيق أو الفيديو وابقَ فيه، وسينما تظهر نافذة صغيرة فوقه فيها كاميرا صديقك. للإيقاف: ⏹ أو "إيقاف المشاركة" في الإشعارات', 7000);
   movie.removeAttribute('src'); movie.srcObject = st; movie.muted = true; playSafe(movie);
-  S.sharing = 'screen'; S.shareStream = st; S.sharer = 'me'; S.movieName = 'مشاركة الشاشة';
+  S.sharing = 'screen'; S.shareStream = st; S.sharer = 'me'; S.movieName = name || 'مشاركة الشاشة';
   send({t:'movieStart', name:S.movieName, kind:'screen'}); callMovie(); onMovieChanged();
+  return true;
+}
+/* share the reels of MY Instagram account: screen-share + open Instagram's reels */
+const IG_REELS = 'https://www.instagram.com/reels/';
+async function shareMyReels(){
+  PANELS.forEach(p => $(p).hidden = true);
+  const N = window.CinemaNative;
+  if (!N && !navigator.mediaDevices?.getDisplayMedia){
+    toast('📲 مشاركة ريلز حسابك تعمل من تطبيق سينما معاً للأندرويد أو من الكمبيوتر. على الآيفون: صديقك يشاركها من جهازه، أو استخدم 📱 ريلز معاً.', 8000);
+    return;
+  }
+  if (!N){ // computer: open Instagram reels in a new tab, then pick that tab in the share dialog
+    window.open(IG_REELS, '_blank', 'noopener');
+    toast('🖥️ اختر تبويب انستغرام في نافذة المشاركة وفعّل "مشاركة صوت التبويب"', 7000);
+  } else toast('📲 اختر "Instagram" (تطبيق واحد) أو الشاشة كاملة، ثم ابدأ', 5000);
+  const ok = await startScreenShare('📲 ريلز حساب ' + (S.name || 'صديقك'));
+  if (!ok) return;
+  if (N){
+    toast('📲 قلّب الريلز في انستغرام وصديقك يراها معك — للإيقاف: "إيقاف المشاركة" في الإشعارات', 7000);
+    if (N.openInstagram) N.openInstagram(); else setTimeout(() => { location.href = IG_REELS; }, 900);
+  }
 }
 function callMovie(){
   if (!S.conn?.open || !S.shareStream) return;
@@ -2189,6 +2212,7 @@ $('#petBtn').onclick = $('#petMini').onclick = $('#miPet').onclick = () => { pet
 $('#miQ').onclick = () => { petRender(); togglePanel('#petPanel'); if (!pet){ toast('اختارا حيواناً أولاً، ثم الأسئلة تحته 💕'); } else $('#qCard').scrollIntoView({block:'nearest'}); };
 $('#petClose').onclick = () => $('#petPanel').hidden = true;
 $('#miIg').onclick = $('#phReels').onclick = () => openExtPanel('reels');
+$('#miMyReels').onclick = $('#extMyReels').onclick = () => shareMyReels();
 $('#miGame').onclick = $('#phGame').onclick = () => togglePanel('#gamePanel');
 $('#miYt').onclick = () => $('#ytBtn').click();
 $('#miCd').onclick = () => { $('#moreMenu').hidden = true; countdown('play'); };
