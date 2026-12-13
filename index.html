@@ -235,6 +235,41 @@ html.shield #shieldNote{display:grid}
 #moreMenu{bottom:84px;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nfsteps{margin:0 0 10px;padding-inline-start:20px;font-size:13px;line-height:1.8;color:var(--muted)}
 .nfsteps b{color:var(--fg,#fff)}
+#gamePanel{bottom:84px;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:14px}
+#gamePanel h3{font-size:15px;font-weight:800;margin:0 0 10px}
+.gpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gpick .mi{padding:12px 8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;align-items:center;color:inherit}
+.gpick .gi{font-size:24px}.gpick b{font-size:14px}.gpick small{font-size:11px;color:var(--muted)}
+.game{width:min(100%,460px);margin:auto;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ghead{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.gscore{display:flex;gap:6px;align-items:center;font-weight:800;font-size:13px;background:rgba(255,255,255,.06);padding:5px 10px;border-radius:99px}
+.gstatus{font-weight:800;font-size:15px;padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.05)}
+.gstatus.mine{background:#2b8a3e;color:#fff}
+.gboard{display:grid;gap:6px;width:100%}
+.gc{aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:clamp(20px,7vw,40px);color:inherit;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0}
+.gc.hl{background:#f5c542;border-color:#f5c542}
+.g-xo .gboard{grid-template-columns:repeat(3,1fr);max-width:min(300px,48vh)}
+.g-c4 .gboard{grid-template-columns:repeat(7,1fr);gap:4px;background:#1c3faa;padding:6px;border-radius:14px;max-width:min(420px,62vh)}
+.g-c4 .gc{border-radius:50%;background:#0b1226;font-size:clamp(14px,5vw,30px);border:0}
+.g-c4 .gc.last{box-shadow:0 0 0 2px #fff inset}.g-c4 .gc.hl{background:#f5c542}
+.g-mem .gboard{grid-template-columns:repeat(4,1fr);max-width:min(340px,52vh)}
+.g-mem .gc{background:linear-gradient(135deg,#6741d9,#d6336c);font-size:clamp(18px,6vw,34px)}
+.g-mem .gc.up{background:rgba(255,255,255,.1)}.g-mem .gc.mine{outline:2px solid #51cf66}.g-mem .gc.theirs{outline:2px solid #ffa94d}
+.g-rps .gboard{grid-template-columns:repeat(3,1fr);max-width:360px}
+.g-rps .gc{font-size:clamp(30px,9vw,50px)}.g-rps .gc small{font-size:12px;font-weight:700;margin-top:2px}.g-rps .gc.picked{background:#2b8a3e}
+.rpsres{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:24px;font-size:56px}.rpsres div{display:flex;flex-direction:column;align-items:center}.rpsres small{font-size:13px}.rpsres b{font-size:18px}
+.gsub{font-size:12.5px;color:var(--muted)}
+.grow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.reels{position:relative;height:100%;width:100%;display:flex;justify-content:center;align-items:center;gap:10px}
+.rframe{height:100%;aspect-ratio:9/16;max-width:calc(100% - 64px);display:flex;align-items:center;justify-content:center;background:#000;border-radius:14px;overflow:hidden;color:var(--muted)}
+#ext .rframe iframe{width:100%;height:100%;border:0;background:#000}
+#ext .rframe iframe.ig{background:#fff}
+.rside{display:flex;flex-direction:column;gap:8px;align-items:center}
+.rside .ib{width:46px;height:46px;font-size:20px}
+.rcount{font-size:12px;font-weight:800;color:var(--muted);direction:ltr}
+.radd{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;width:min(420px,calc(100% - 20px));padding:8px;border-radius:14px;background:rgba(10,12,24,.92);border:1px solid var(--line)}
+.radd[hidden]{display:none}
+#ext:has(.reels){overflow:hidden}
 #moreMenu h3{grid-column:1/-1;font-size:15px;font-weight:800}
 #moreMenu button.mi{padding:14px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800;font-size:14px;display:flex;flex-direction:column;gap:4px;align-items:center}
 #moreMenu button.mi small{font-weight:500;font-size:11px;color:var(--muted)}
@@ -300,6 +335,12 @@ html.shield #shieldNote{display:grid}
   #screenTag b{font-size:12px}
   #screenTag span{font-size:10px}
   #screenObj{flex:0 0 auto;width:100%;max-width:none}
+  #app.tallx #screenObj{aspect-ratio:auto;height:max(340px,calc(100dvh - 450px))}
+  #app.tallx #stage{padding-top:96px;padding-bottom:110px}
+  #app.tallx .side .tile{max-height:110px}
+  #app.tallx .g-mem .gboard,#app.tallx .g-xo .gboard{max-width:max(200px,calc(100dvh - 650px));gap:5px}
+  #app.tallx #screenTag{display:none}
+  #app.tallx .game{gap:7px;padding:8px}
   .side{flex:0 0 auto;flex-direction:row;width:100%}
   .side .tile{flex:1}
   .stats,.plan .box{display:none}
@@ -357,7 +398,7 @@ html.shield #shieldNote{display:grid}
           <div class="big" id="phTitle">بانتظار صديقك…</div>
           <div class="code" id="phCode">------</div>
           <div class="muted" id="phSub">أرسل له الكود أو الرابط من البطاقة بالأعلى</div>
-          <div class="acts"><button class="btn white" id="phFile">🎬 اختر فلماً</button><button class="btn line" id="phYt">▶️ يوتيوب معاً</button><button class="btn line" id="phNf">🍿 نتفلكس معاً</button><button class="btn line" id="phScreen">🖥️ شارك الشاشة</button></div>
+          <div class="acts"><button class="btn white" id="phFile">🎬 اختر فلماً</button><button class="btn line" id="phYt">▶️ يوتيوب معاً</button><button class="btn line" id="phReels">📱 ريلز معاً</button><button class="btn line" id="phGame">🎮 ألعاب معاً</button><button class="btn line" id="phScreen">🖥️ شارك الشاشة</button></div>
         </div>
         <div id="subtitle"></div>
       </div>
@@ -451,8 +492,8 @@ html.shield #shieldNote{display:grid}
   <div id="reactbar" class="panel" hidden></div>
   <div id="moreMenu" class="panel" hidden>
     <h3>✨ ماذا تريدان؟</h3>
-    <button class="mi" id="miIg">📸 انستغرام<small>ريلز ومنشورات معاً</small></button>
-    <button class="mi" id="miNf">🍿 نتفلكس<small>شاهدا بتزامن</small></button>
+    <button class="mi" id="miIg">📱 ريلز معاً<small>انستغرام وشورتس، قلّبا معاً</small></button>
+    <button class="mi" id="miGame">🎮 ألعاب معاً<small>العبا ضد بعض</small></button>
     <button class="mi" id="miYt">▶️ يوتيوب<small>بحث وتشغيل معاً</small></button>
     <button class="mi" id="miPet">🐾 حيواننا الأليف<small>اعتنيا به معاً</small></button>
     <button class="mi" id="miQ">💬 أسئلة لكما<small>اكتشفا بعضكما</small></button>
@@ -461,12 +502,13 @@ html.shield #shieldNote{display:grid}
   <div id="extPanel" class="panel" hidden>
     <h3 id="extTitle"></h3>
     <p id="extHelp"></p>
-    <div id="nfSteps" hidden>
-      <ol class="nfsteps"><li><b>سجّل الدخول</b> في موقع نتفلكس الرسمي (يفتح في Chrome أو Safari أو تطبيق نتفلكس). اكتب الإيميل والباسورد هناك فقط، وليس في هذا الموقع.</li><li>اختر الفلم نفسه، والصق رابطه أو اسمه هنا (اختياري).</li><li>اضغطا <b>3-2-1</b> فيبدأ عندكما في نفس اللحظة، والمكالمة شغّالة هنا.</li></ol>
-      <a class="btn white" id="nfLogin" href="https://www.netflix.com/login" target="_blank" rel="noopener" style="text-decoration:none;display:block;text-align:center;margin-bottom:10px">🔑 سجّل الدخول في نتفلكس ↗</a>
-    </div>
     <form id="extForm" style="display:flex;gap:8px"><input class="inp" id="extIn" autocomplete="off" dir="ltr"><button class="btn white" type="submit">افتح</button></form>
     <div id="extErr" style="font-size:12.5px;color:#ff9b9b;min-height:1em"></div>
+  </div>
+  <div id="gamePanel" class="panel" hidden>
+    <h3>🎮 اختارا لعبة</h3>
+    <div class="gpick" id="gPick"></div>
+    <p class="note" style="font-size:12px;color:var(--muted);margin:8px 0 0">تظهر اللعبة عندكما الاثنين، والمكالمة والكاميرا شغّالة. كل جولة تزيد حب حيوانكما الأليف 🐾</p>
   </div>
   <div id="petPanel" class="panel" hidden>
     <h3><span>🐾 حيوانكما الأليف</span><button class="ib" style="width:30px;height:30px" id="petClose" aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></h3>
@@ -940,7 +982,10 @@ function setupConn(c){
     addSys('اتصل صديقك ✨');
     if (!S.isHost){ startAVCall(); }
     if (S.sharing && S.shareStream){ send({t:'movieStart', name:S.movieName, kind:S.sharing}); callMovie(); }
-    else if (S.ext && S.sharer === 'me') send({t:'movieStart', kind:S.ext.kind, data:S.ext.data});
+    else if (S.ext && S.sharer === 'me'){
+      if (S.ext.kind === 'game' && gm){ const sd = (Math.random() * 2 ** 31) | 0; gm.round = 0; gmRound(sd, 0); S.ext.data = {g:gm.g, seed:sd, first:0}; }
+      send({t:'movieStart', kind:S.ext.kind, data:S.ext.data});
+    }
     else if (S.sharing === 'yt' && S.yt) send({t:'movieStart', kind:'yt', id:S.yt.id, c:ytTime(), p:ytPlaying(), name:S.movieName});
     drawPlaceholder();
   });
@@ -995,6 +1040,15 @@ function onData(m){
     case 'qa': if (qState && m.i === qState.i){ qState.theirs = String(m.x || '').slice(0, 200); if (isBlocked(qState.theirs)) qState.theirs = '🚫'; qShow(); if (qState.mine != null) petGain(2, 0, 5, '💬'); } break;
     case 'react': if (EMOJIS.includes(m.e)) spawnReact(m.e, 'them'); break;
     case 'movieStart':
+      if (m.kind === 'game' && m.data && GAMES[m.data.g] && Number.isInteger(m.data.seed)){
+        extOpen('game', {g:m.data.g, seed:m.data.seed, first:m.data.first === 1 ? 1 : 0}, 'them');
+        toast(`🎮 ${S.remoteName} يدعوك للعب ${GAMES[m.data.g][1]}`); break;
+      }
+      if (m.kind === 'reels' && m.data){
+        const list = reelClean(m.data.list); if (!list.length) break;
+        extOpen('reels', {list, i:Math.min(Math.max(0, m.data.i | 0), list.length - 1), topic:typeof m.data.topic === 'string' && !isBlocked(m.data.topic) ? m.data.topic.slice(0, 60) : null}, 'them');
+        toast(`📱 ${S.remoteName} فتح الريلز — قلّبا معاً`); break;
+      }
       if (m.kind === 'ig' || m.kind === 'nf'){
         const d = m.data || {};
         if (m.kind === 'ig' && !(/^(reel|p|tv)$/.test(d.type) && /^[\w-]{5,40}$/.test(d.code))) break;
@@ -1022,6 +1076,8 @@ function onData(m){
       if (m.a === 'seek' && isFinite(m.v)){ movie.currentTime = clamp(+m.v, 0, movie.duration || 0); toast(`${S.remoteName} قدّم إلى ${fmt(m.v)}`, 1600); }
       broadcastState(); break;
     case 'yt': ytOnMsg(m); break;
+    case 'gm': gmMsg(m); break;
+    case 'reel': reelMsg(m); break;
     case 'ytq': ytAnswerRelay(m); break;
     case 'ytr': { const f = ytRelayWait[m.id]; if (f){ delete ytRelayWait[m.id]; f(Array.isArray(m.items) ? m.items : null); } break; }
     case 'sub': showSub(String(m.x || '').slice(0, 400)); break;
@@ -1070,6 +1126,7 @@ function callMovie(){
   whenConnected(call, () => tune(call, MOVIE_BR, 320e3, S.sharing === 'screen' ? 'maintain-resolution' : 'balanced'));
 }
 function stopShare(silent){
+  const extWas = !!S.ext && S.sharer === 'me';
   if (S.yt) ytClose();
   if (S.ext) extClose();
   try { S.movieOut?.close(); } catch(_){} S.movieOut = null;
@@ -1078,7 +1135,7 @@ function stopShare(silent){
   if (S.objUrl){ URL.revokeObjectURL(S.objUrl); S.objUrl = null; }
   const was = S.sharing; S.sharing = null; S.shareStream = null;
   if (S.sharer === 'me') S.sharer = null;
-  if (was){ showSub(''); S.subs = []; if (!silent) send({t:'movieStop'}); }
+  if (was || extWas){ showSub(''); S.subs = []; if (!silent) send({t:'movieStop'}); }
   onMovieChanged();
 }
 function onMovieCall(call){
@@ -1115,6 +1172,7 @@ function onMovieChanged(){
   $('#stopBtn').hidden = !(S.sharer === 'me' || S.yt || S.ext);
   $('#playBtn').disabled = !canCtl; $('#seek').disabled = !canCtl;
   setScreenTexture(has);
+  $('#app').classList.toggle('tallx', !!S.ext && (S.ext.kind === 'game' || S.ext.kind === 'reels'));
 }
 function togglePlay(){
   if (S.yt){ if (!S.yt.ready) return; const p = !ytPlaying(), c = ytTime(); S.yt.localAt = ytNow(); ytApply(p, c); send({t:'yt', p, c}); return; }
@@ -1274,19 +1332,21 @@ const PIPED = ['https://api.piped.private.coffee', 'https://pipedapi.kavin.rocks
 const ytRelayWait = {};
 const ytTxt = t => !t ? '' : t.simpleText || (t.runs || []).map(r => r.text).join('');
 function ytCollect(data){
-  const out = [], seen = new Set();
+  const out = [], shorts = [], seen = new Set();
   (function walk(o, d){
     if (!o || typeof o !== 'object' || out.length >= 24 || d > 60) return;
     if (Array.isArray(o)){ for (const x of o) walk(x, d + 1); return; }
     const v = o.videoRenderer;
     if (v && v.videoId && !seen.has(v.videoId)){ seen.add(v.videoId);
       out.push({id:v.videoId, title:ytTxt(v.title), ch:ytTxt(v.ownerText || v.longBylineText), len:ytTxt(v.lengthText), views:ytTxt(v.shortViewCountText || v.viewCountText)}); }
+    const sl = o.shortsLockupViewModel, sid = sl?.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId;
+    if (sid && !seen.has(sid) && shorts.length < 24){ seen.add(sid); shorts.push({id:sid, title:sl.overlayMetadata?.primaryText?.content || '', ch:'', len:'', views:'', short:1}); }
     for (const k in o) walk(o[k], d + 1);
   })(data, 0);
-  return out;
+  return out.concat(shorts);
 }
-const ytClean = a => (Array.isArray(a) ? a : []).filter(x => x && /^[\w-]{11}$/.test(x.id)).slice(0, 24)
-  .map(x => ({id:x.id, title:String(x.title || '').slice(0, 200), ch:String(x.ch || '').slice(0, 80), len:String(x.len || '').slice(0, 12), views:String(x.views || '').slice(0, 40)}));
+const ytClean = a => (Array.isArray(a) ? a : []).filter(x => x && /^[\w-]{11}$/.test(x.id)).slice(0, 48)
+  .map(x => ({id:x.id, title:String(x.title || '').slice(0, 200), ch:String(x.ch || '').slice(0, 80), len:String(x.len || '').slice(0, 12), views:String(x.views || '').slice(0, 40), short:x.short ? 1 : 0}));
 async function ytNativeSearch(q){
   const r = await fetch('/__cinema/ytsearch?q=' + encodeURIComponent(q), {cache:'no-store'});
   if (!r.ok) throw new Error('native ' + r.status);
@@ -1302,7 +1362,7 @@ function ytRelaySearch(q){
 }
 async function ytAnswerRelay(m){
   if (!window.CinemaNative || typeof m.q !== 'string' || isBlocked(m.q)) return send({t:'ytr', id:m.id, items:null});
-  try { send({t:'ytr', id:m.id, items:(await ytNativeSearch(m.q.slice(0, 200))).slice(0, 20)}); }
+  try { send({t:'ytr', id:m.id, items:(await ytNativeSearch(m.q.slice(0, 200))).slice(0, 40)}); }
   catch(e){ send({t:'ytr', id:m.id, items:null}); }
 }
 const fmtViews = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + ' مليون مشاهدة' : n >= 1e3 ? Math.round(n / 1e3) + ' ألف مشاهدة' : n + ' مشاهدة';
@@ -1317,7 +1377,7 @@ async function ytSearch(q){
       if (!r.ok) throw new Error(base + ' ' + r.status);
       const j = await r.json();
       return (j.items || []).filter(x => x.url && /watch\?v=/.test(x.url)).map(x => ({id:x.url.split('v=')[1].slice(0, 11), title:x.title,
-        ch:x.uploaderName, len:x.duration > 0 ? fmt(x.duration) : (x.duration === -1 ? 'مباشر' : ''), views:x.views > 0 ? fmtViews(x.views) : ''}));
+        ch:x.uploaderName, len:x.duration > 0 ? fmt(x.duration) : (x.duration === -1 ? 'مباشر' : ''), views:x.views > 0 ? fmtViews(x.views) : '', short:x.isShort ? 1 : 0}));
     } finally { clearTimeout(tm); }
   });
   for (const t of tries){ try { const items = ytClean(await t()); if (items.length) return items; } catch(e){ console.warn('yt search', e.message); } }
@@ -1328,7 +1388,8 @@ async function ytDoSearch(q){
   box.textContent = ''; msg.hidden = false;
   if (isBlocked(q)){ msg.textContent = BLOCK_MSG; return; }
   msg.textContent = '🔍 جارٍ البحث…'; go.disabled = true;
-  const items = (await ytSearch(q) || []).filter(it => !isBlocked(it.title + ' ' + it.ch));
+  const all = (await ytSearch(q) || []).filter(it => !isBlocked(it.title + ' ' + it.ch)), long = all.filter(it => !it.short);
+  const items = long.length ? long : all;
   go.disabled = false;
   if ($('#ytIn').value.trim() !== q) return;
   if (!items.length){
@@ -1473,9 +1534,11 @@ function extOpen(kind, data, by){
   if (S.sharer === 'them') clearMovie();
   if (S.ext) extClose();
   S.ext = {kind, data}; S.sharer = by; S.sharing = by === 'me' ? kind : null;
-  S.movieName = kind === 'ig' ? 'انستغرام' : (data.title || 'نتفلكس');
+  S.movieName = kind === 'game' ? '🎮 ' + GAMES[data.g][1] : kind === 'reels' ? '📱 ريلز معاً' : kind === 'ig' ? 'انستغرام' : (data.title || 'نتفلكس');
   const box = $('#ext'); box.textContent = ''; box.hidden = false;
-  if (kind === 'ig'){
+  if (kind === 'game') gmOpen(data, by);
+  else if (kind === 'reels') reelsRender();
+  else if (kind === 'ig'){
     const f = document.createElement('iframe');
     f.src = 'https://www.instagram.com/' + data.type + '/' + encodeURIComponent(data.code) + '/embed/';
     f.allow = 'autoplay; encrypted-media; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.loading = 'eager';
@@ -1500,6 +1563,7 @@ function extOpen(kind, data, by){
 function extClose(){
   if (!S.ext) return;
   const k = S.ext.kind; S.ext = null; S.nf = null;
+  if (gm && gm.st && gm.st.busy) clearTimeout(gm.st.busy); gm = null;
   $('#ext').textContent = ''; $('#ext').hidden = true;
   if (S.sharing === k) S.sharing = null;
 }
@@ -1515,17 +1579,232 @@ setInterval(() => {
 }, 500);
 function openExtPanel(kind){
   S.extPanelKind = kind;
-  $('#extTitle').textContent = kind === 'ig' ? '📸 انستغرام معاً' : '🍿 نتفلكس معاً';
-  $('#extHelp').textContent = kind === 'ig'
-    ? 'الصق رابط ريل أو منشور من انستغرام (من زر المشاركة ← نسخ الرابط). يظهر عندكما معاً على الشاشة، واستخدما ⏱️ العدّ التنازلي لتشغيله في نفس اللحظة.'
-    : 'كل واحد يشاهد بحسابه في نتفلكس، وهذا الموقع يجعلكما تشغّلان وتوقفان في نفس اللحظة مع المكالمة والكاميرا.';
-  $('#extIn').placeholder = kind === 'ig' ? 'https://www.instagram.com/reel/…' : 'رابط نتفلكس أو اسم الفلم';
-  $('#extIn').dir = kind === 'ig' ? 'ltr' : 'auto';
-  $('#nfSteps').hidden = kind !== 'nf';
-  $('#extForm button').textContent = kind === 'nf' ? 'ابدأ' : 'افتح';
+  $('#extTitle').textContent = '📱 ريلز معاً';
+  $('#extHelp').textContent = 'اكتب موضوعاً (مثل: قطط، مضحك، طبخ، كرة) فتظهر ريلز لا تنتهي، أو الصق روابط ريلز من انستغرام أو شورتس من يوتيوب (رابط أو أكثر). أي واحد منكما يقلّب لأعلى أو لأسفل فيتقلّب عند الآخر.';
+  $('#extIn').placeholder = 'موضوع… أو روابط ريلز';
+  $('#extIn').dir = 'auto';
+  $('#extForm button').textContent = 'ابدأ';
   $('#extErr').textContent = ''; $('#extIn').value = '';
   togglePanel('#extPanel'); if (!$('#extPanel').hidden) $('#extIn').focus();
 }
+
+/* ================== games together ================== */
+const GAMES = {xo:['❌⭕','إكس أو','ثلاثة في خط واحد'], c4:['🔴🟡','أربعة في صف','أسقط القطع واصنع أربعة'], rps:['✊✋✌️','حجر ورقة مقص','من يغلب؟'], mem:['🃏','الذاكرة','اكشف الأزواج المتشابهة']};
+const MEM_ICONS = ['🐱','🍕','🌙','🎈','🍓','🚗','🌻','🐳','⚽','🎧','🦋','🍩'];
+let gm = null;
+function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const gName = i => i === gm.me ? 'أنت' : (S.remoteName || 'صديقك');
+function gmRound(seed, first){
+  gm.seed = seed; gm.first = first; gm.turn = first; gm.over = false; gm.win = null; gm.round++;
+  if (gm.g === 'xo') gm.st = {b:Array(9).fill(-1)};
+  else if (gm.g === 'c4') gm.st = {b:Array(42).fill(-1)};
+  else if (gm.g === 'rps') gm.st = {pick:[null, null]};
+  else { const r = rng(seed), c = MEM_ICONS.slice(0, 8).flatMap(x => [x, x]);
+    for (let i = c.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+    gm.st = {cards:c, open:[], done:Array(16).fill(-1), busy:null}; }
+  gmRender();
+}
+function gmOpen(data, by){
+  gm = {g:data.g, me: by === 'me' ? 0 : 1, score:[0, 0], round:0};
+  gmRound(data.seed, data.first | 0);
+}
+function gmNew(){ const s = (Math.random() * 2 ** 31) | 0, f = 1 - gm.first; gm.round = 0; gmRound(s, f); send({t:'gm', a:'new', g:gm.g, seed:s, first:f}); }
+function gmLines(b, w, h, n){
+  const at = (r, c) => r >= 0 && r < h && c >= 0 && c < w ? b[r * w + c] : -2;
+  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++){ const v = at(r, c); if (v < 0) continue;
+    for (const [dr, dc] of [[0,1],[1,0],[1,1],[1,-1]]){ let k = 1; while (k < n && at(r + dr * k, c + dc * k) === v) k++; if (k === n) return {v, cells:Array.from({length:n}, (_, i) => (r + dr * i) * w + c + dc * i)}; } }
+  return null;
+}
+function gmEnd(win){
+  gm.over = true; gm.win = win;
+  if (win === 0 || win === 1) gm.score[win]++;
+  if (pet) petGain(1, 0, 6, '🎮');
+}
+function gmApply(m, who){
+  const st = gm.st; if (gm.over) return false;
+  if (gm.g === 'rps'){
+    if (!['r','p','s'].includes(m) || st.pick[who]) return false;
+    st.pick[who] = m;
+    if (st.pick[0] && st.pick[1]){ const a = st.pick[0], b = st.pick[1], beats = {r:'s', p:'r', s:'p'}; gmEnd(a === b ? -1 : beats[a] === b ? 0 : 1); }
+    return true;
+  }
+  if (gm.turn !== who) return false;
+  if (gm.g === 'xo'){
+    if (!Number.isInteger(m) || m < 0 || m > 8 || st.b[m] !== -1) return false;
+    st.b[m] = who; const l = gmLines(st.b, 3, 3, 3);
+    if (l){ st.line = l.cells; gmEnd(who); } else if (!st.b.includes(-1)) gmEnd(-1); else gm.turn = 1 - who;
+    return true;
+  }
+  if (gm.g === 'c4'){
+    if (!Number.isInteger(m) || m < 0 || m > 6) return false;
+    let r = 5; while (r >= 0 && st.b[r * 7 + m] !== -1) r--; if (r < 0) return false;
+    st.b[r * 7 + m] = who; st.last = r * 7 + m; const l = gmLines(st.b, 7, 6, 4);
+    if (l){ st.line = l.cells; gmEnd(who); } else if (!st.b.includes(-1)) gmEnd(-1); else gm.turn = 1 - who;
+    return true;
+  }
+  if (gm.g === 'mem'){
+    if (st.busy) gmFlush();
+    if (!Number.isInteger(m) || m < 0 || m > 15 || st.done[m] !== -1 || st.open.includes(m)) return false;
+    st.open.push(m);
+    if (st.open.length === 2){
+      const [a, b] = st.open;
+      if (st.cards[a] === st.cards[b]){ st.done[a] = st.done[b] = who; st.open = [];
+        if (!st.done.includes(-1)){ const n0 = st.done.filter(x => x === 0).length; gmEnd(n0 > 8 ? 0 : n0 < 8 ? 1 : -1); } }
+      else st.busy = setTimeout(() => { gmFlush(); gmRender(); }, 1100);
+    }
+    return true;
+  }
+  return false;
+}
+function gmFlush(){ const st = gm.st; if (!st.busy) return; clearTimeout(st.busy); st.busy = null; st.open = []; gm.turn = 1 - gm.turn; }
+function gmPlay(m){
+  if (!gm || gm.over) return;
+  if (gm.g !== 'rps' && gm.turn !== gm.me){ toast('⏳ انتظر دور ' + (S.remoteName || 'صديقك'), 1500); return; }
+  if (gm.g === 'mem' && gm.st.busy) return;
+  if (gmApply(m, gm.me)){ send({t:'gm', a:'mv', m, r:gm.round}); gmRender(); }
+}
+function gmMsg(m){
+  if (!gm || !S.ext || S.ext.kind !== 'game') return;
+  if (m.a === 'new' && m.g === gm.g && Number.isInteger(m.seed)){ gm.round = 0; gmRound(m.seed, m.first === 1 ? 1 : 0); toast('🎮 جولة جديدة!', 1500); }
+  else if (m.a === 'mv' && m.r === gm.round){ if (gmApply(m.m, 1 - gm.me)) gmRender(); }
+}
+function gmRender(){
+  const box = $('#ext'); if (!gm || !S.ext || S.ext.kind !== 'game') return;
+  const st = gm.st, g = gm.g, other = 1 - gm.me;
+  box.textContent = '';
+  const w = document.createElement('div'); w.className = 'game g-' + g;
+  const head = document.createElement('div'); head.className = 'ghead';
+  head.innerHTML = '<b></b><div class="gscore"><span class="p0"></span><span class="vs">–</span><span class="p1"></span></div>';
+  head.querySelector('b').textContent = GAMES[g][0] + ' ' + GAMES[g][1];
+  const mark = i => g === 'xo' ? (i === 0 ? '❌' : '⭕') : g === 'c4' ? (i === 0 ? '🔴' : '🟡') : '';
+  head.querySelector('.p0').textContent = mark(gm.me) + ' أنت ' + gm.score[gm.me];
+  head.querySelector('.p1').textContent = gm.score[other] + ' ' + (S.remoteName || 'صديقك') + ' ' + mark(other);
+  w.appendChild(head);
+  const status = document.createElement('div'); status.className = 'gstatus';
+  if (gm.over) status.textContent = gm.win === -1 ? '🤝 تعادل!' : gm.win === gm.me ? '🎉 فزت!' : '😅 فاز ' + (S.remoteName || 'صديقك') + '!';
+  else if (g === 'rps') status.textContent = st.pick[gm.me] ? '✓ اخترت — بانتظار ' + (S.remoteName || 'صديقك') + '…' : 'اختر بسرعة! ' + (st.pick[other] ? '(صديقك اختار ✓)' : '');
+  else status.textContent = gm.turn === gm.me ? '👉 دورك' : '⏳ دور ' + (S.remoteName || 'صديقك');
+  status.classList.toggle('mine', !gm.over && (g === 'rps' ? !st.pick[gm.me] : gm.turn === gm.me));
+  w.appendChild(status);
+  const bd = document.createElement('div'); bd.className = 'gboard';
+  const cell = (txt, on, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gc ' + (cls || ''); b.textContent = txt; if (on) b.onclick = on; return b; };
+  if (g === 'xo') st.b.forEach((v, i) => bd.appendChild(cell(v < 0 ? '' : mark(v), () => gmPlay(i), (st.line || []).includes(i) && gm.over ? 'hl' : '')));
+  else if (g === 'c4') st.b.forEach((v, i) => bd.appendChild(cell(v < 0 ? '' : mark(v), () => gmPlay(i % 7), ((st.line || []).includes(i) && gm.over ? 'hl ' : '') + (i === st.last ? 'last' : ''))));
+  else if (g === 'mem') st.cards.forEach((c, i) => { const up = st.done[i] !== -1 || st.open.includes(i); bd.appendChild(cell(up ? c : '', () => gmPlay(i), (up ? 'up ' : '') + (st.done[i] === gm.me ? 'mine' : st.done[i] === other ? 'theirs' : ''))); });
+  else {
+    const N = {r:'✊', p:'✋', s:'✌️'}, L = {r:'حجر', p:'ورقة', s:'مقص'};
+    if (gm.over){ const r = document.createElement('div'); r.className = 'rpsres';
+      r.innerHTML = '<div><span></span><small>أنت</small></div><b>VS</b><div><span></span><small></small></div>';
+      r.querySelectorAll('span')[0].textContent = N[st.pick[gm.me]]; r.querySelectorAll('span')[1].textContent = N[st.pick[other]];
+      r.querySelectorAll('small')[1].textContent = S.remoteName || 'صديقك'; bd.appendChild(r); }
+    else for (const k of ['r','p','s']){ const b = cell(N[k], () => gmPlay(k), st.pick[gm.me] === k ? 'picked' : ''); const s = document.createElement('small'); s.textContent = L[k]; b.appendChild(s); if (st.pick[gm.me]) b.disabled = true; bd.appendChild(b); }
+  }
+  if (g === 'mem'){ const n = i => st.done.filter(x => x === i).length / 2; const p = document.createElement('div'); p.className = 'gsub'; p.textContent = 'أزواجك: ' + n(gm.me) + ' · أزواج ' + (S.remoteName || 'صديقك') + ': ' + n(other); w.appendChild(bd); w.appendChild(p); }
+  else w.appendChild(bd);
+  const row = document.createElement('div'); row.className = 'grow';
+  const nb = document.createElement('button'); nb.className = 'btn ' + (gm.over ? 'white' : 'line'); nb.textContent = '🔄 جولة جديدة'; nb.onclick = () => { if (!gm.over && !confirm('بدء جولة جديدة الآن؟')) return; gmNew(); };
+  const ob = document.createElement('button'); ob.className = 'btn line'; ob.textContent = '🎮 لعبة أخرى'; ob.onclick = () => togglePanel('#gamePanel');
+  row.append(nb, ob); w.appendChild(row);
+  box.appendChild(w);
+}
+function gameStart(g){ $('#gamePanel').hidden = true; $('#moreMenu').hidden = true; extStart('game', {g, seed:(Math.random() * 2 ** 31) | 0, first:0}); }
+
+/* ================== reels feed together ================== */
+const reelOk = x => x && ((x.s === 'ig' && /^(reel|p|tv)$/.test(x.type) && /^[\w-]{5,40}$/.test(x.code)) || (x.s === 'yt' && /^[\w-]{11}$/.test(x.id)));
+const reelKey = x => x.s === 'ig' ? 'ig:' + x.code : 'yt:' + x.id;
+const reelClean = a => (Array.isArray(a) ? a : []).filter(reelOk).slice(0, 60).map(x => x.s === 'ig' ? {s:'ig', type:x.type, code:x.code} : {s:'yt', id:x.id, title:String(x.title || '').slice(0, 120)}).filter(x => !isBlocked(x.title || ''));
+function reelsParse(text){
+  const out = [], t = String(text || '');
+  for (const m of t.matchAll(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]{5,40})/gi)) out.push({s:'ig', type:m[1].toLowerCase() === 'reels' ? 'reel' : m[1].toLowerCase(), code:m[2]});
+  for (const m of t.matchAll(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([\w-]{11})/gi)) out.push({s:'yt', id:m[1]});
+  const seen = new Set(); return out.filter(x => !seen.has(reelKey(x)) && seen.add(reelKey(x)));
+}
+async function shortsSearch(topic, skip){
+  const items = await ytSearch(topic + ' #shorts') || [];
+  const isShortLen = l => /^(0:)?[0-5]?\d$|^1:[0-2]\d$/.test(l || '');
+  let res = items.filter(x => x.short); if (res.length < 3) res = res.concat(items.filter(x => !x.short && isShortLen(x.len)));
+  return res.filter(x => !isBlocked(x.title + ' ' + (x.ch || '')) && !(skip && skip.has('yt:' + x.id))).map(x => ({s:'yt', id:x.id, title:x.title}));
+}
+function reelsRender(){
+  if (!S.ext || S.ext.kind !== 'reels') return;
+  const d = S.ext.data, it = d.list[d.i], box = $('#ext');
+  let w = box.querySelector('.reels');
+  if (!w){
+    box.textContent = '';
+    w = document.createElement('div'); w.className = 'reels';
+    w.innerHTML = '<div class="rframe"></div><div class="rside"><button class="ib" id="rUp" aria-label="السابق">⬆</button><div class="rcount" id="rCount"></div><button class="ib" id="rDown" aria-label="التالي">⬇</button><button class="ib" id="rAdd" aria-label="أضف">➕</button></div>'
+      + '<form class="radd" id="rAddForm" hidden><input class="inp" id="rAddIn" placeholder="رابط ريل/شورتس، أو موضوع مثل: قطط" autocomplete="off"><button class="btn white" type="submit">أضف</button></form>';
+    box.appendChild(w);
+    $('#rUp').onclick = () => reelsGo(S.ext.data.i - 1, true);
+    $('#rDown').onclick = () => reelsGo(S.ext.data.i + 1, true);
+    $('#rAdd').onclick = () => { const f = $('#rAddForm'); f.hidden = !f.hidden; if (!f.hidden) $('#rAddIn').focus(); };
+    $('#rAddForm').onsubmit = async e => { e.preventDefault(); const v = $('#rAddIn').value.trim(); if (!v) return; $('#rAddIn').value = ''; $('#rAddForm').hidden = true; await reelsFrom(v); };
+    let sy = null; w.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, {passive:true});
+    w.addEventListener('touchend', e => { if (sy == null) return; const dy = e.changedTouches[0].clientY - sy; sy = null; if (Math.abs(dy) > 60) reelsGo(S.ext.data.i + (dy < 0 ? 1 : -1), true); }, {passive:true});
+    let wt = 0; w.addEventListener('wheel', e => { if (Date.now() - wt < 700 || Math.abs(e.deltaY) < 30) return; wt = Date.now(); reelsGo(S.ext.data.i + (e.deltaY > 0 ? 1 : -1), true); }, {passive:true});
+  }
+  $('#rCount').textContent = (d.i + 1) + '/' + d.list.length;
+  $('#rUp').disabled = d.i <= 0;
+  const fr = w.querySelector('.rframe'), key = it ? reelKey(it) : '';
+  if (fr.dataset.k === key) return;
+  fr.dataset.k = key; fr.textContent = '';
+  if (!it){ fr.textContent = 'لا توجد ريلز بعد — اضغط ➕'; return; }
+  const f = document.createElement('iframe');
+  f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.src = it.s === 'ig' ? 'https://www.instagram.com/' + it.type + '/' + encodeURIComponent(it.code) + '/embed/'
+    : 'https://www.youtube.com/embed/' + it.id + '?autoplay=1&playsinline=1&loop=1&playlist=' + it.id + '&rel=0&modestbranding=1';
+  f.className = it.s; fr.appendChild(f);
+}
+let reelsLoading = false;
+async function reelsMore(){
+  const d = S.ext?.data; if (!d || !d.topic || reelsLoading || S.ext.kind !== 'reels') return;
+  reelsLoading = true;
+  try { const more = (await shortsSearch(d.topic, new Set(d.list.map(reelKey)))).slice(0, 15); if (more.length && S.ext?.data === d) reelsAdd(more, null, true); }
+  catch(_){} finally { reelsLoading = false; }
+}
+function reelsGo(i, mine){
+  const d = S.ext?.data; if (!d || !Number.isInteger(i)) return;
+  if (i < 0 || i >= d.list.length){ if (mine && i >= d.list.length) toast(d.topic ? '⏳ أجلب ريلز أكثر…' : '➕ أضف ريلز أكثر', 1500); if (mine && d.topic) reelsMore(); return; }
+  d.i = i; reelsRender();
+  if (mine) send({t:'reel', a:'go', i});
+  if (d.i >= d.list.length - 3) reelsMore();
+}
+function reelsAdd(items, topic, mine){
+  const d = S.ext.data, seen = new Set(d.list.map(reelKey));
+  const add = reelClean(items).filter(x => !seen.has(reelKey(x)));
+  if (topic) d.topic = String(topic).slice(0, 60);
+  if (add.length){ d.list.push(...add); if (d.list.length > 300){ const cut = d.list.length - 300; d.list.splice(0, cut); d.i = Math.max(0, d.i - cut); } }
+  reelsRender();
+  if (mine && (add.length || topic)) send({t:'reel', a:'add', items:add, topic:topic || undefined});
+  return add.length;
+}
+async function reelsFrom(text, starting){
+  const links = reelsParse(text);
+  if (isBlocked(text)){ toast(BLOCK_MSG); return false; }
+  if (links.length){
+    if (starting || !S.ext || S.ext.kind !== 'reels') extStart('reels', {list:links, i:0});
+    else { const n = reelsAdd(links, null, true); toast(n ? '✅ أضيف ' + n + ' للريلز' : 'موجود من قبل', 1500); }
+    return true;
+  }
+  if (/^https?:/i.test(text)){ toast('هذا ليس رابط ريل من انستغرام أو شورتس من يوتيوب'); return false; }
+  toast('🔍 أبحث عن ريلز: ' + text, 2000);
+  const items = await shortsSearch(text).catch(() => []);
+  if (!items.length){ toast('تعذّر جلب ريلز لهذا الموضوع الآن — جرّب موضوعاً آخر أو الصق روابط', 4500); return false; }
+  if (starting || !S.ext || S.ext.kind !== 'reels') extStart('reels', {list:items.slice(0, 20), i:0, topic:text.slice(0, 60)});
+  else { reelsAdd(items.slice(0, 20), text, true); toast('✅ أضيفت ريلز عن ' + text, 1500); }
+  return true;
+}
+function reelMsg(m){
+  if (!S.ext || S.ext.kind !== 'reels') return;
+  if (m.a === 'go' && Number.isInteger(m.i)) reelsGo(m.i, false);
+  else if (m.a === 'add'){ const t = typeof m.topic === 'string' && !isBlocked(m.topic) ? m.topic : null; reelsAdd(m.items, t, false); }
+}
+let sharedPending = null;
+window.__cinemaShared = text => { // called by the Android app when a link is shared to it
+  if (!reelsParse(text).length){ toast('📥 الرابط المشارك ليس ريل أو شورتس'); return; }
+  if ($('#app').hidden){ sharedPending = text; toast('📥 ادخل الغرفة وسيُضاف الريل تلقائياً', 4000); return; }
+  reelsFrom(text);
+};
 
 /* ================== our pet ================== */
 const PET_KINDS = [['cat','🐱','قطة'],['dog','🐶','كلب'],['bunny','🐰','أرنب'],['fox','🦊','ثعلب'],['panda','🐼','باندا'],['hamster','🐹','هامستر'],['penguin','🐧','بطريق'],['chick','🐥','كتكوت']];
@@ -1620,8 +1899,7 @@ function addChat(text, who){
   d.appendChild(document.createTextNode(text));
   const yl = ytParse(text);
   if (yl){ const b = document.createElement('button'); b.className = 'ytgo'; b.textContent = '▶️ شاهداه معاً هنا'; b.onclick = () => ytStart(yl.id, yl.t); d.appendChild(b); }
-  const il = igParse(text); if (il && !yl){ const b = document.createElement('button'); b.className = 'ytgo'; b.textContent = '📸 افتحاه معاً هنا'; b.onclick = () => extStart('ig', il); d.appendChild(b); }
-  const nl = /netflix\.com/i.test(text) && nfParse((text.match(/\S*netflix\.com\S*/i) || [''])[0]); if (nl && nl.id){ const b = document.createElement('button'); b.className = 'ytgo'; b.textContent = '🍿 شاهداه معاً'; b.onclick = () => extStart('nf', nl); d.appendChild(b); }
+  if (reelsParse(text).some(x => x.s === 'ig') || /\/shorts\//i.test(text)){ const b = document.createElement('button'); b.className = 'ytgo'; b.textContent = '📱 قلّباه في الريلز معاً'; b.onclick = () => reelsFrom(text); d.appendChild(b); }
   $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9;
   if (who === 'them' && $('#chat').hidden){ S.unread++; $('#unread').textContent = S.unread; $('#unread').hidden = false; toast(`💬 ${S.remoteName}: ${text.slice(0, 60)}`); }
 }
@@ -1818,6 +2096,7 @@ async function enterApp(){
   if (!navigator.mediaDevices?.getDisplayMedia){ $('#screenBtn').dataset.tip = 'مشاركة شاشة الهاتف'; }
   if (S.isHost) addSys('تم إنشاء الغرفة. أرسل الكود ' + S.code + ' لصديقك.');
   petBuildPicker(); petLoad(); drawWatermark();
+  if (sharedPending){ const t = sharedPending; sharedPending = null; setTimeout(() => reelsFrom(t), 1500); }
 }
 
 async function start(mode){
@@ -1853,7 +2132,7 @@ setIc($('#playBtn'), 'play'); setIc($('#reactBtn'), 'smile'); setIc($('#chatBtn'
 setIc($('#fsBtn'), 'fs'); setIc($('#leaveBtn'), 'leave');
 EMOJIS.forEach(e => { const b = document.createElement('button'); b.textContent = e; b.onclick = () => sendReact(e); $('#reactbar').appendChild(b); });
 
-const PANELS = ['#settings', '#reactbar', '#chat', '#diag', '#shareHelp', '#ytPanel', '#mixPanel', '#moreMenu', '#extPanel', '#petPanel'];
+const PANELS = ['#settings', '#reactbar', '#chat', '#diag', '#shareHelp', '#ytPanel', '#mixPanel', '#moreMenu', '#extPanel', '#petPanel', '#gamePanel'];
 $('#shareHelpClose').onclick = () => $('#shareHelp').hidden = true;
 if (/iPhone|iPad|iPod/.test(navigator.userAgent)) $('#shOptApp').hidden = true;
 $('#shOptFile').onclick = $('#shOptRec').onclick = () => { $('#shareHelp').hidden = true; $('#fileIn').click(); };
@@ -1896,16 +2175,18 @@ $('#moreBtn').onclick = () => togglePanel('#moreMenu');
 $('#petBtn').onclick = $('#petMini').onclick = $('#miPet').onclick = () => { petRender(); togglePanel('#petPanel'); };
 $('#miQ').onclick = () => { petRender(); togglePanel('#petPanel'); if (!pet){ toast('اختارا حيواناً أولاً، ثم الأسئلة تحته 💕'); } else $('#qCard').scrollIntoView({block:'nearest'}); };
 $('#petClose').onclick = () => $('#petPanel').hidden = true;
-$('#miIg').onclick = () => openExtPanel('ig');
-$('#miNf').onclick = $('#phNf').onclick = () => openExtPanel('nf');
+$('#miIg').onclick = $('#phReels').onclick = () => openExtPanel('reels');
+$('#miGame').onclick = $('#phGame').onclick = () => togglePanel('#gamePanel');
 $('#miYt').onclick = () => $('#ytBtn').click();
 $('#miCd').onclick = () => { $('#moreMenu').hidden = true; countdown('play'); };
 $('#extForm').onsubmit = e => {
   e.preventDefault(); const v = $('#extIn').value.trim(); $('#extErr').textContent = '';
   if (isBlocked(v)){ $('#extErr').textContent = BLOCK_MSG; return; }
-  if (S.extPanelKind === 'ig'){ const r = igParse(v); if (!r){ $('#extErr').textContent = 'هذا ليس رابط ريل أو منشور من انستغرام'; return; } $('#extPanel').hidden = true; extStart('ig', r); }
-  else { const r = v ? nfParse(v) : {id:'', title:''}; if (!r){ $('#extErr').textContent = 'الصق رابطاً من نتفلكس أو اكتب اسم الفلم'; return; } $('#extPanel').hidden = true; extStart('nf', r); }
+  if (!v){ $('#extErr').textContent = 'اكتب موضوعاً أو الصق رابطاً'; return; }
+  const btn = $('#extForm button'); btn.disabled = true;
+  reelsFrom(v, true).then(ok => { btn.disabled = false; if (ok){ $('#extPanel').hidden = true; $('#extIn').value = ''; } else $('#extErr').textContent = reelsParse(v).length || !/^https?:/i.test(v) ? 'تعذّر جلب ريلز الآن — جرّب موضوعاً آخر أو الصق روابط' : 'هذا ليس رابط ريل أو شورتس'; });
 };
+for (const [g, [ic, nm, sub]] of Object.entries(GAMES)){ const b = document.createElement('button'); b.className = 'mi'; b.dataset.g = g; b.innerHTML = '<span class="gi"></span><b></b><small></small>'; b.querySelector('.gi').textContent = ic; b.querySelector('b').textContent = nm; b.querySelector('small').textContent = sub; b.onclick = () => gameStart(g); $('#gPick').appendChild(b); }
 $('#petCreate').onclick = () => {
   const k = $('#petPick .on')?.dataset.k || 'cat', nm = $('#petNameIn').value.trim().slice(0, 16);
   if (isBlocked(nm)){ toast(BLOCK_MSG); return; }
@@ -1949,6 +2230,7 @@ $('#tapToPlay').onclick = () => { $('#tapToPlay').hidden = true; getAC().resume?
 addEventListener('keydown', e => {
   if ($('#app').hidden || e.target.matches('input,select,textarea,[role=switch]')) return;
   const k = e.key.toLowerCase();
+  if (S.ext?.kind === 'reels' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')){ e.preventDefault(); reelsGo(S.ext.data.i + (e.key === 'ArrowDown' ? 1 : -1), true); return; }
   if (k === ' '){ e.preventDefault(); togglePlay(); }
   else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ const t = curTimes(); if (t.d) seekTo(t.c + (e.key === 'ArrowRight' ? 10 : -10)); }
   else if (k === 'm' || k === 'ة') toggleMic();
