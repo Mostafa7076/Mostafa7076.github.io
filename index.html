@@ -212,6 +212,59 @@ html.pip #remoteVid{width:100%;height:100%;object-fit:cover}
 .mrow input{flex:1}
 .mrow button{flex:0 0 34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);font-size:15px}
 #mixPanel p{font-size:12px;color:var(--muted);line-height:1.7}
+/* ---- screen protection ---- */
+#app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app input,#app textarea{-webkit-user-select:text;user-select:text}
+html.shield #stage,html.shield .side,html.shield #chat{filter:blur(28px) brightness(.5)}
+#shieldNote{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;font-weight:800;font-size:18px;pointer-events:none}
+html.shield #shieldNote{display:grid}
+#wm{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;opacity:.03;font-size:13px;font-weight:600;line-height:3.2;white-space:nowrap;transform:rotate(-18deg) scale(1.4)}
+/* ---- watch modes: Instagram / Netflix ---- */
+#ext{position:absolute;inset:0;z-index:2;background:#05070f;display:flex;align-items:safe center;overflow-y:auto;justify-content:center}
+#ext iframe{height:100%;width:min(100%,420px);border:0;background:#fff}
+.nfcard{max-width:520px;width:calc(100% - 24px);text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.nfcard .logo{font-size:30px;font-weight:900;color:#e50914;letter-spacing:1px}
+.nfcard .t{font-size:18px;font-weight:800}
+.nfcard .clock{font-size:28px;font-weight:900;direction:ltr;font-variant-numeric:tabular-nums}
+.nfcard .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nfcard small{color:var(--muted);font-size:12px;line-height:1.7}
+@media (max-width:760px){.nfcard{gap:6px;padding:8px 0}.nfcard .logo{font-size:18px}.nfcard .t{font-size:14px}.nfcard .clock{font-size:19px}.nfcard small{display:none}.nfcard .btn{padding:6px 11px;font-size:12.5px}.nfcard .inp{padding:6px 8px}}
+#cdOv{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(0,0,0,.55);pointer-events:none}
+#cdOv b{font-size:min(38vw,220px);font-weight:900;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+#cdOv b.go{font-size:min(12vw,64px)}
+#moreMenu{bottom:84px;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#moreMenu h3{grid-column:1/-1;font-size:15px;font-weight:800}
+#moreMenu button.mi{padding:14px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800;font-size:14px;display:flex;flex-direction:column;gap:4px;align-items:center}
+#moreMenu button.mi small{font-weight:500;font-size:11px;color:var(--muted)}
+#extPanel{bottom:84px;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 24px));padding:16px;display:flex;flex-direction:column;gap:10px}
+#extPanel h3{font-size:15px;font-weight:800}
+#extPanel p{font-size:13px;color:var(--muted);line-height:1.7}
+/* ---- pet ---- */
+#petPanel{bottom:84px;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+#petPanel h3{font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.petStage{position:relative;height:150px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.1),transparent 60%)}
+.petEmoji{font-size:84px;line-height:1;cursor:pointer;transition:transform .2s;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.petEmoji.bounce{animation:pb .6s}
+.petEmoji.sad{filter:grayscale(.5) drop-shadow(0 8px 14px rgba(0,0,0,.4));transform:scale(.92)}
+@keyframes pb{0%,100%{transform:translateY(0)}30%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
+.heartFly{position:absolute;font-size:22px;animation:hf 1.4s ease-out forwards;pointer-events:none}
+@keyframes hf{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-110px) scale(1.4)}}
+.petName{text-align:center;font-weight:900;font-size:17px}
+.petLvl{text-align:center;font-size:12.5px;color:var(--muted)}
+.bar{height:9px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;transition:width .4s}
+.stat{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;font-size:12.5px}
+.petBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.petBtns button{padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:800;font-size:13px}
+.petPick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.petPick button{font-size:34px;padding:8px 0;border-radius:12px;background:rgba(255,255,255,.06);border:2px solid transparent}
+.petPick button.on{border-color:#fff;background:rgba(255,255,255,.14)}
+#petMini{position:absolute;top:8px;left:10px;z-index:5;font-size:30px;cursor:pointer;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));transition:transform .2s}
+#petMini:hover{transform:scale(1.15)}
+.qcard{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px}
+.qcard .q{font-weight:800;font-size:14.5px;line-height:1.6}
+.qcard .ans{font-size:13px;line-height:1.7}
+.qcard .ans b{color:var(--muted);font-weight:700}
 #shareHelp header{padding:12px 14px;font-weight:800;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 #shareHelp .body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .opt{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.04);font-size:13px;line-height:1.8}
@@ -295,6 +348,9 @@ html.pip #remoteVid{width:100%;height:100%;object-fit:cover}
       <div class="f">
         <video id="movie" playsinline></video>
         <div id="yt" hidden></div>
+        <div id="ext" hidden></div>
+        <div id="wm" aria-hidden="true"></div>
+        <div id="petMini" hidden title="حيوانكما"></div>
         <div id="ph">
           <div class="big" id="phTitle">بانتظار صديقك…</div>
           <div class="code" id="phCode">------</div>
@@ -391,10 +447,57 @@ html.pip #remoteVid{width:100%;height:100%;object-fit:cover}
     </div>
   </div>
   <div id="reactbar" class="panel" hidden></div>
+  <div id="moreMenu" class="panel" hidden>
+    <h3>✨ ماذا تريدان؟</h3>
+    <button class="mi" id="miIg">📸 انستغرام<small>ريلز ومنشورات معاً</small></button>
+    <button class="mi" id="miNf">🍿 نتفلكس<small>شاهدا بتزامن</small></button>
+    <button class="mi" id="miYt">▶️ يوتيوب<small>بحث وتشغيل معاً</small></button>
+    <button class="mi" id="miPet">🐾 حيواننا الأليف<small>اعتنيا به معاً</small></button>
+    <button class="mi" id="miQ">💬 أسئلة لكما<small>اكتشفا بعضكما</small></button>
+    <button class="mi" id="miCd">⏱️ عدّ تنازلي<small>3-2-1 للتشغيل معاً</small></button>
+  </div>
+  <div id="extPanel" class="panel" hidden>
+    <h3 id="extTitle"></h3>
+    <p id="extHelp"></p>
+    <form id="extForm" style="display:flex;gap:8px"><input class="inp" id="extIn" autocomplete="off" dir="ltr"><button class="btn white" type="submit">افتح</button></form>
+    <div id="extErr" style="font-size:12.5px;color:#ff9b9b;min-height:1em"></div>
+  </div>
+  <div id="petPanel" class="panel" hidden>
+    <h3><span>🐾 حيوانكما الأليف</span><button class="ib" style="width:30px;height:30px" id="petClose" aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></h3>
+    <div id="petNew" hidden>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7">اختارا حيواناً تعتنيان به معاً. كلما قضيتما وقتاً معاً هنا، وأطعمتماه ولعبتما معه، زاد حبه لكما وكبر مستواه 💕</p>
+      <div class="petPick" id="petPick"></div>
+      <input class="inp" id="petNameIn" maxlength="16" placeholder="اسمه… مثلاً: مشمش" style="margin-top:10px">
+      <button class="btn white" id="petCreate" style="margin-top:10px;width:100%">تبنّياه 💕</button>
+    </div>
+    <div id="petHome" hidden>
+      <div class="petStage" id="petStage"><div class="petEmoji" id="petEmoji"></div></div>
+      <div class="petName" id="petNameTxt"></div>
+      <div class="petLvl" id="petLvlTxt"></div>
+      <div class="bar"><i id="petLoveBar" style="background:linear-gradient(90deg,#ff5fa2,#ffb36b)"></i></div>
+      <div class="stat"><span>🍗 الشبع</span><div class="bar"><i id="petFood" style="background:#ffb36b"></i></div></div>
+      <div class="stat"><span>😊 السعادة</span><div class="bar"><i id="petJoy" style="background:#4ade80"></i></div></div>
+      <div class="petBtns"><button id="petFeed">🍗 أطعِمه</button><button id="petPlay">🧶 العب معه</button><button id="petPat">🤚 دلّله</button></div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.7" id="petTip"></div>
+      <div class="qcard" id="qCard">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">💬 سؤال لكما</b><button class="btn line" id="qNew" style="padding:5px 12px">سؤال جديد</button></div>
+        <div class="q" id="qTxt">اضغطا "سؤال جديد" — يظهر نفس السؤال عندكما، وتظهر الإجابتان بعد أن يجيب الاثنان.</div>
+        <form id="qForm" style="display:flex;gap:8px" hidden><input class="inp" id="qIn" maxlength="200" placeholder="إجابتك…"><button class="btn white" type="submit">أرسل</button></form>
+        <div class="ans" id="qAns"></div>
+      </div>
+      <button class="btn line" id="petReset" style="padding:6px 12px;align-self:flex-start;font-size:12px">تغيير الحيوان</button>
+    </div>
+  </div>
+  <div id="cdOv" hidden><b id="cdNum"></b></div>
+  <div id="shieldNote">🛡️ الشاشة محمية</div>
   <div id="mixPanel" class="panel" hidden>
     <h3>🔊 الأصوات</h3>
     <div class="mrow"><span>🎬 صوت الفيديو</span><input type="range" id="mixVid" min="0" max="1" step="0.01" value="1" aria-label="صوت الفيديو"><button id="mixVidMute" aria-label="كتم صوت الفيديو">🔈</button></div>
     <div class="mrow"><span>🗣️ صوت صديقك</span><input type="range" id="mixVoice" min="0" max="1" step="0.01" value="1" aria-label="صوت صديقك"><button id="mixVoiceMute" aria-label="كتم صوت صديقك">🔈</button></div>
+    <label class="mrow" style="cursor:pointer"><input type="checkbox" id="duckToggle" checked style="flex:0 0 18px;height:18px;accent-color:#fff"> اخفض صوت الفيديو تلقائياً عندما يتكلم صديقك</label>
+    <div class="mrow"><span>🎙️ مايكك</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden"><div id="micLvl" style="height:100%;width:0;background:var(--ok);transition:width .1s"></div></div></div>
+    <div id="micLvlTxt" style="font-size:12px;color:var(--muted);margin-top:-6px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" id="spkTest" style="padding:7px 14px">🔔 اختبر السماعة</button></div>
     <p>💡 استخدما سماعات إن أمكن: بدونها يلتقط المايك صوت الفيديو من السماعة فيسمعه صديقك مرتين. على الآيفون يُتحكَّم بصوت يوتيوب من أزرار الهاتف فقط.</p>
     <div><button class="btn line" id="mixDiag" style="padding:7px 14px">🔧 لا أسمع صديقي — افحص</button></div>
   </div>
@@ -415,6 +518,8 @@ html.pip #remoteVid{width:100%;height:100%;object-fit:cover}
     <span class="sep"></span>
     <button class="ib" id="fileBtn" data-tip="اعرض فلماً من جهازك"></button>
     <button class="ib" id="ytBtn" data-tip="يوتيوب معاً"></button>
+    <button class="ib" id="moreBtn" data-tip="انستغرام، نتفلكس والمزيد"></button>
+    <button class="ib" id="petBtn" data-tip="حيوانكما الأليف"></button>
     <button class="ib" id="screenBtn" data-tip="شارك الشاشة / تبويب"></button>
     <button class="ib off" id="stopBtn" data-tip="إيقاف العرض" hidden></button>
     <span class="sep"></span>
@@ -586,6 +691,8 @@ const P = {
   slash:'<line x1="2" x2="22" y1="2" y2="22"/>',
   yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
   vol:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  more:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  paw:'<circle cx="6.5" cy="9" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M12 11c-3 0-5.5 3.5-5.5 6 0 1.8 1.5 2.5 3 2.2 1-.2 1.6-.7 2.5-.7s1.5.5 2.5.7c1.5.3 3-.4 3-2.2 0-2.5-2.5-6-5.5-6z"/>',
   film:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/>',
   screen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
   stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
@@ -639,12 +746,34 @@ function makeMeter(stream){
   } catch(e){ return () => 0; }
 }
 let localMeter = () => 0, remoteMeter = () => 0;
+setInterval(async () => {
+  const pc = S.av?.peerConnection; if (!pc || !S.remoteStream){ S.remoteLevel = 0; return; }
+  try { let lv = null, en = null, du = null;
+    (await pc.getStats()).forEach(r => { if (r.type === 'inbound-rtp' && r.kind === 'audio'){ lv = r.audioLevel; en = r.totalAudioEnergy; du = r.totalSamplesDuration; } });
+    if (lv == null && en != null){ const p = S.lvPrev; S.lvPrev = [en, du]; lv = p && du > p[1] ? Math.sqrt((en - p[0]) / (du - p[1])) : 0; }
+    S.remoteLevel = lv || 0;
+  } catch(_){}
+  duckTick();
+}, 200);
 
 /* ================== local media ================== */
 const audioC = () => { const id = $('#micSel').value; return { echoCancellation:true, noiseSuppression:$('#nsToggle').checked, autoGainControl:true, ...(id ? {deviceId:{exact:id}} : {}) }; };
 const videoC = (withDevice = true) => { const q = QUAL[S.quality], id = $('#camSel').value;
   return { width:{ideal:q.w}, height:{ideal:q.h}, frameRate:{ideal:30,max:30}, ...(withDevice && id ? {deviceId:{exact:id}} : {facingMode:'user'}) }; };
-const gUM = c => { if (!navigator.mediaDevices?.getUserMedia) return Promise.reject({name:'InsecureContext'}); return navigator.mediaDevices.getUserMedia(c); };
+const gUM = async c => {
+  if (!navigator.mediaDevices?.getUserMedia) throw {name:'InsecureContext'};
+  try { return await navigator.mediaDevices.getUserMedia(c); }
+  catch(e){
+    const strip = x => (x && typeof x === 'object' && x.deviceId) ? (({deviceId, ...r}) => r)(x) : x;
+    if (['OverconstrainedError', 'NotFoundError', 'NotReadableError'].includes(e?.name) && ((c.audio && c.audio.deviceId) || (c.video && c.video.deviceId)))
+      return navigator.mediaDevices.getUserMedia({audio:strip(c.audio), video:strip(c.video)});
+    throw e;
+  }
+};
+// iPhone/Android pause other media when the mic/camera starts or the app comes back: resume the friend's voice
+function kickAudio(){ if (S.remoteStream && remoteVid.paused) playSafe(remoteVid); try { if (AC && AC.state !== 'running') AC.resume(); } catch(_){} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(kickAudio, 300); });
+window.addEventListener('pageshow', () => setTimeout(kickAudio, 300));
 function mediaErr(e, what){
   const n = e?.name || '';
   if (n === 'InsecureContext' || !window.isSecureContext) return `⚠️ ${what} لا تعمل لأن الموقع مفتوح كملف وليس من رابط https — افتحه من رابط الموقع`;
@@ -688,7 +817,7 @@ async function toggleMic(){
       localMeter = makeMeter(new MediaStream([S.aTrack])); await replaceTrack('audio', S.aTrack); populateDevices(); }
     catch(e){ toast(mediaErr(e, 'المايك'), 7000); return; }
   } else { S.micOn = !S.micOn; S.aTrack.enabled = S.micOn; }
-  sendAV(); updateAVUI(); toast(S.micOn ? '🎙️ المايك يعمل' : '🔇 المايك مغلق', 1500);
+  sendAV(); updateAVUI(); kickAudio(); toast(S.micOn ? '🎙️ المايك يعمل' : '🔇 المايك مغلق', 1500);
 }
 async function toggleCam(){
   if (S.camOn){
@@ -698,7 +827,7 @@ async function toggleCam(){
       localVid.srcObject = new MediaStream([S.vTrack]); await replaceTrack('video', S.vTrack); tuneAV(); populateDevices(); }
     catch(e){ toast(mediaErr(e, 'الكاميرا'), 7000); return; }
   }
-  sendAV(); updateAVUI();
+  sendAV(); updateAVUI(); kickAudio();
 }
 async function switchDevice(kind){
   try {
@@ -709,7 +838,7 @@ async function switchDevice(kind){
       S.vTrack?.stop(); const t = (await gUM({video:videoC()})).getVideoTracks()[0];
       S.vTrack = t; localVid.srcObject = new MediaStream([t]); await replaceTrack('video', t); tuneAV();
     }
-    updateAVUI(); sendAV();
+    updateAVUI(); sendAV(); kickAudio();
   } catch(e){ toast('تعذر تبديل الجهاز'); }
 }
 async function setQuality(q){
@@ -801,10 +930,11 @@ function setupConn(c){
   S.conn = c;
   c.on('open', () => {
     S.reconnectTries = 0;
-    send({t:'hello', name:S.name, app:!!window.CinemaNative}); sendAV(); setStatus('on');
+    send({t:'hello', name:S.name, app:!!window.CinemaNative, uid:S.uid}); if (pet) send({t:'pet', p:pet}); sendAV(); setStatus('on');
     addSys('اتصل صديقك ✨');
     if (!S.isHost){ startAVCall(); }
     if (S.sharing && S.shareStream){ send({t:'movieStart', name:S.movieName, kind:S.sharing}); callMovie(); }
+    else if (S.ext && S.sharer === 'me') send({t:'movieStart', kind:S.ext.kind, data:S.ext.data});
     else if (S.sharing === 'yt' && S.yt) send({t:'movieStart', kind:'yt', id:S.yt.id, c:ytTime(), p:ytPlaying(), name:S.movieName});
     drawPlaceholder();
   });
@@ -835,7 +965,7 @@ function bindAV(call){
   call.on('stream', st => {
     if (S.av !== call) return;
     S.remoteStream = st; remoteVid.srcObject = st; remoteVid.muted = false; remoteVid.volume = +$('#voiceVol').value; playSafe(remoteVid);
-    remoteMeter = makeMeter(st); updatePanelTextures();
+    remoteMeter = () => S.remoteLevel || 0; st.getAudioTracks().forEach(t => t.onunmute = kickAudio); updatePanelTextures();
   });
   call.on('close', () => { if (S.av === call){ S.av = null; } });
   whenConnected(call, tuneAV);
@@ -846,12 +976,26 @@ function playSafe(v){ const p = v.play(); if (p) p.catch(e => { if (e && e.name 
 function onData(m){
   if (!m || typeof m !== 'object') return;
   switch (m.t){
-    case 'hello': S.remoteName = String(m.name || 'صديقك').slice(0, 24); S.remoteApp = !!m.app; setStatus('on'); updateRemoteUI(); break;
+    case 'hello': S.remoteName = String(m.name || 'صديقك').slice(0, 24); S.remoteApp = !!m.app; if (/^[a-z0-9]{6,16}$/.test(m.uid || '') && m.uid !== S.remoteUid){ const solo = pet; S.remoteUid = m.uid; petLoad(); if (!pet && solo){ pet = solo; petSave(); } else if (pet) send({t:'pet', p:pet}); } drawWatermark(); setStatus('on'); updateRemoteUI(); break;
     case 'full': toast('الغرفة ممتلئة (شخصان فقط)'); $('#lobbyErr').textContent = 'الغرفة ممتلئة.'; S.reconnectTries = 99; break;
     case 'av': S.remoteMic = !!m.mic; S.remoteCam = !!m.cam; updateRemoteUI(); break;
-    case 'chat': addChat(String(m.x || '').slice(0, 500), 'them'); break;
+    case 'chat': { const x = String(m.x || '').slice(0, 500); addChat(isBlocked(x) ? '🚫 رسالة محجوبة (محتوى غير مسموح)' : x, 'them'); break; }
+    case 'shot': toast(`📸 ${S.remoteName} حاول تصوير الشاشة`, 4000); addSys(`📸 ${S.remoteName} حاول تصوير الشاشة`); break;
+    case 'cd': if (m.a === 'play' || m.a === 'pause') countdown(m.a, 'them'); break;
+    case 'nfAt': if (/^\d{1,2}(:\d{2}){1,2}$/.test(m.v || '')){ toast(`📍 ${S.remoteName} عند ${m.v} — اذهب لنفس الوقت`, 6000); const p = m.v.split(':').map(Number); if (S.nf){ S.nf.elapsed = p.reduce((a, b) => a * 60 + b, 0); S.nf.base = Date.now() - S.nf.elapsed * 1000; } } break;
+    case 'pet': if (m.p === null && m.reset){ pet = null; ls.set(petKey(), null); petRender(); toast(`🐾 ${S.remoteName} غيّر الحيوان — اختارا واحداً جديداً`); } else petMerge(m.p); break;
+    case 'petFx': if (['🍗','🧶','💗','🤚'].includes(m.e)) petFx(m.e); break;
+    case 'q': if (Number.isInteger(m.i) && m.i >= 0) qNew(m.i, 'them'); break;
+    case 'qa': if (qState && m.i === qState.i){ qState.theirs = String(m.x || '').slice(0, 200); if (isBlocked(qState.theirs)) qState.theirs = '🚫'; qShow(); if (qState.mine != null) petGain(2, 0, 5, '💬'); } break;
     case 'react': if (EMOJIS.includes(m.e)) spawnReact(m.e, 'them'); break;
     case 'movieStart':
+      if (m.kind === 'ig' || m.kind === 'nf'){
+        const d = m.data || {};
+        if (m.kind === 'ig' && !(/^(reel|p|tv)$/.test(d.type) && /^[\w-]{5,40}$/.test(d.code))) break;
+        if (m.kind === 'nf' && !(/^\d{0,12}$/.test(d.id || '') && !isBlocked(d.title))) break;
+        extOpen(m.kind, m.kind === 'ig' ? {type:d.type, code:d.code} : {id:d.id || '', title:String(d.title || '').slice(0, 80)}, 'them');
+        toast(`${m.kind === 'ig' ? '📸' : '🍿'} ${S.remoteName} فتح ${m.kind === 'ig' ? 'انستغرام' : 'نتفلكس'}`); break;
+      }
       if (m.kind === 'yt'){
         if (!/^[\w-]{11}$/.test(m.id || '')) break;
         ytOpen(m.id, +m.c || 0, !!m.p, 'them');
@@ -863,7 +1007,7 @@ function onData(m){
       S.remoteState = {p:true, c:0, d:0, kind:m.kind === 'screen' ? 'screen' : 'file', at:performance.now()};
       toast(`🎬 ${S.remoteName} يعرض${m.kind === 'screen' ? ' شاشته' : ': ' + S.movieName}`); onMovieChanged(); break;
     case 'movieStop':
-      if (S.yt && S.sharer === 'me'){ stopShare(true); toast(`${S.remoteName} أوقف فيديو يوتيوب`); break; }
+      if ((S.yt || S.ext) && S.sharer === 'me'){ stopShare(true); toast(`${S.remoteName} أغلق العرض`); break; }
       if (S.sharer === 'them'){ clearMovie(); toast('انتهى العرض'); } break;
     case 'state': if (S.sharer === 'them') S.remoteState = {p:!!m.p, c:+m.c || 0, d:+m.d || 0, kind:m.kind === 'screen' ? 'screen' : 'file', at:performance.now()}; break;
     case 'cmd':
@@ -883,7 +1027,7 @@ async function startFileShare(file){
   stopShare(true);
   if (S.objUrl) URL.revokeObjectURL(S.objUrl);
   S.objUrl = URL.createObjectURL(file);
-  movie.srcObject = null; movie.src = S.objUrl; movie.muted = false; movie.volume = +$('#vol').value;
+  movie.srcObject = null; movie.src = S.objUrl; movie.muted = false; movie.volume = Math.min(1, videoVolume());
   try {
     await new Promise((res, rej) => { movie.onloadeddata = res; movie.onerror = () => rej(new Error('codec')); });
     await movie.play();
@@ -921,6 +1065,7 @@ function callMovie(){
 }
 function stopShare(silent){
   if (S.yt) ytClose();
+  if (S.ext) extClose();
   try { S.movieOut?.close(); } catch(_){} S.movieOut = null;
   if (S.sharing === 'screen') S.shareStream?.getTracks().forEach(t => t.stop());
   if (S.sharing){ movie.pause(); movie.srcObject = null; movie.removeAttribute('src'); movie.load(); }
@@ -939,13 +1084,14 @@ function onMovieCall(call){
   call.on('stream', st => {
     if (S.movieIn !== call) return;
     if (movie.srcObject !== st){ movie.removeAttribute('src'); movie.srcObject = st; }
-    movie.muted = false; movie.volume = +$('#vol').value; playSafe(movie);
+    movie.muted = false; movie.volume = Math.min(1, videoVolume()); playSafe(movie);
     S.sharer = 'them'; onMovieChanged();
   });
   call.on('close', () => { if (S.movieIn === call){ S.movieIn = null; } });
 }
 function clearMovie(){
   if (S.yt) ytClose();
+  if (S.ext) extClose();
   try { S.movieIn?.close(); } catch(_){} S.movieIn = null;
   movie.pause(); movie.srcObject = null; movie.removeAttribute('src'); movie.load();
   S.sharer = null; showSub(''); onMovieChanged();
@@ -959,8 +1105,8 @@ function onMovieChanged(){
   $('#stopBtn').hidden = S.sharer !== 'me';
   const np = $('#nowPlaying'); np.hidden = !has;
   np.textContent = has ? (S.sharer === 'me' ? '🎬 أنت تعرض: ' : `🎬 ${S.remoteName} يعرض: `) + S.movieName : '';
-  const canCtl = has && (S.yt ? true : S.sharer === 'me' ? S.sharing === 'file' : S.remoteState.kind !== 'screen');
-  $('#stopBtn').hidden = !(S.sharer === 'me' || S.yt);
+  const canCtl = has && !S.ext && (S.yt ? true : S.sharer === 'me' ? S.sharing === 'file' : S.remoteState.kind !== 'screen');
+  $('#stopBtn').hidden = !(S.sharer === 'me' || S.yt || S.ext);
   $('#playBtn').disabled = !canCtl; $('#seek').disabled = !canCtl;
   setScreenTexture(has);
 }
@@ -1047,7 +1193,8 @@ async function ytOpen(id, c, p, by){
       onReady: () => {
         if (S.yt !== y) return;
         y.ready = true;
-        try { y.player.setVolume(Math.round(+$('#vol').value * 100)); const d = y.player.getVideoData(); if (d && d.title){ S.movieName = d.title; onMovieChanged(); } } catch(_){}
+        try { const d0 = y.player.getVideoData(); if (d0 && isBlocked(d0.title)){ toast(BLOCK_MSG, 5000); if (S.sharer === 'me') stopShare(false); else { send({t:'movieStop'}); clearMovie(); } return; } } catch(_){}
+        try { y.player.setVolume(Math.round(videoVolume() * 100)); const d = y.player.getVideoData(); if (d && d.title){ S.movieName = d.title; onMovieChanged(); } } catch(_){}
         const w = y.want; ytApply(w.p, w.c + (w.p ? (ytNow() - w.at) / 1000 : 0), true);
       },
       onStateChange: e => ytOnState(y, e.data),
@@ -1148,7 +1295,7 @@ function ytRelaySearch(q){
   });
 }
 async function ytAnswerRelay(m){
-  if (!window.CinemaNative || typeof m.q !== 'string') return send({t:'ytr', id:m.id, items:null});
+  if (!window.CinemaNative || typeof m.q !== 'string' || isBlocked(m.q)) return send({t:'ytr', id:m.id, items:null});
   try { send({t:'ytr', id:m.id, items:(await ytNativeSearch(m.q.slice(0, 200))).slice(0, 20)}); }
   catch(e){ send({t:'ytr', id:m.id, items:null}); }
 }
@@ -1172,11 +1319,13 @@ async function ytSearch(q){
 }
 async function ytDoSearch(q){
   const box = $('#ytRes'), msg = $('#ytMsg'), go = $('#ytGo');
-  box.textContent = ''; msg.hidden = false; msg.textContent = '🔍 جارٍ البحث…'; go.disabled = true;
-  const items = await ytSearch(q);
+  box.textContent = ''; msg.hidden = false;
+  if (isBlocked(q)){ msg.textContent = BLOCK_MSG; return; }
+  msg.textContent = '🔍 جارٍ البحث…'; go.disabled = true;
+  const items = (await ytSearch(q) || []).filter(it => !isBlocked(it.title + ' ' + it.ch));
   go.disabled = false;
   if ($('#ytIn').value.trim() !== q) return;
-  if (!items){
+  if (!items.length){
     msg.textContent = 'تعذّر البحث الآن من المتصفح. ';
     const a = document.createElement('a'); a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); a.target = '_blank'; a.rel = 'noopener';
     a.textContent = 'افتح البحث في يوتيوب'; msg.appendChild(a);
@@ -1206,6 +1355,30 @@ function mixSet(src, v){ const el = $(src); el.value = v; el.dispatchEvent(new E
 const mixLast = {};
 function mixMute(src){ const v = +$(src).value; if (v){ mixLast[src] = v; mixSet(src, 0); } else mixSet(src, mixLast[src] || 1); }
 
+/* ---------- lower the video while the friend talks ---------- */
+let duckOn = true, duckGain = 1, duckQuietAt = 0;
+function videoVolume(){ return +$('#vol').value * duckGain; }
+function applyVideoVolume(){
+  const v = videoVolume();
+  if (S.sharer === 'them' || S.sharing === 'file') movie.volume = Math.max(0, Math.min(1, v));
+  try { S.yt?.ready && S.yt.player.setVolume(Math.round(v * 100)); } catch(_){}
+}
+function duckTick(){
+  const now = performance.now(), talking = duckOn && S.remoteMic && (S.remoteLevel || 0) > 0.03 && (S.yt || S.sharer);
+  if (talking) duckQuietAt = now + 900;
+  const want = duckOn && now < duckQuietAt ? 0.35 : 1;
+  if (Math.abs(want - duckGain) > 0.01){ duckGain += (want - duckGain) * (want < duckGain ? 0.6 : 0.25); if (Math.abs(want - duckGain) < 0.02) duckGain = want; applyVideoVolume(); }
+}
+async function speakerTest(){
+  try { const ac = getAC(); await ac.resume();
+    [523, 659, 784].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+      const t = ac.currentTime + i * 0.18; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.start(t); o.stop(t + 0.4); });
+    toast('🔔 هل سمعت النغمة؟ إن لم تسمعها فارفع صوت الجهاز أو افصل/صِل السماعات', 4500);
+  } catch(e){ toast('تعذّر تشغيل نغمة الاختبار'); }
+}
+setInterval(() => { if ($('#mixPanel').hidden) return; const v = S.micOn ? Math.min(1, localMeter() * 5) : 0; $('#micLvl').style.width = (v * 100) + '%';
+  $('#micLvlTxt').textContent = !S.aTrack ? 'المايك غير مسموح' : !S.micOn ? 'المايك مغلق' : v > .08 ? 'يلتقط صوتك ✓' : 'تكلّم لتجربته…'; }, 120);
+
 /* ---------- keep the friend's voice playing ---------- */
 setInterval(() => {
   const st = S.remoteStream; if (!st) return;
@@ -1218,6 +1391,206 @@ async function voiceInfo(){
   try { const a = await read(); await new Promise(r => setTimeout(r, 1200)); const b = await read(); if (!a || !b) return b;
     const dd = b.dur - a.dur; return {bytes:b.bytes, flowing:b.bytes > a.bytes, level:dd > 0 ? Math.sqrt((b.energy - a.energy) / dd) : 0}; } catch(e){ return null; }
 }
+
+/* ================== content filter (adult content) ================== */
+const BAD_WORDS = ['porn','porno','pornhub','xxx','xnxx','xvideos','xhamster','redtube','youporn','brazzers','onlyfans','chaturbate','stripchat','spankbang','eporner','hentai','nsfw','nude','nudes','naked','milf','blowjob','boobs','pussy','dick','cock','cum','orgasm','erotic','camgirl','camgirls','sexy','sex','sexual','fuck','fucking','bdsm','fetish','escort','striptease','18+',
+  'سكس','سكسي','اباحي','اباحيه','اباحية','إباحي','إباحية','نيك','نياكة','عاري','عارية','عاريات','عراة','سحاق','شرموط','شرموطة','قحبة','قحاب','زب','كس','طيز','بزاز','نهود','جماع','افلام للكبار','للكبار فقط','ممارسة الجنس','جنس محارم','سحاقيات','شواذ','عرض جسد'];
+const BAD_DOMAINS = /(^|\.)(pornhub|xvideos|xnxx|xhamster|redtube|youporn|brazzers|onlyfans|chaturbate|stripchat|spankbang|eporner|tube8|beeg|motherless|rule34|nhentai|hentaihaven|fansly|livejasmin|bongacams|cam4|myfreecams|xxx|porn[\w-]*|sex[\w-]*)\./i;
+const normTxt = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[ً-ٰٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+const BAD_RE = (() => {
+  const esc = w => normTxt(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const lat = BAD_WORDS.filter(w => /[a-z]/.test(w)).map(w => esc(w).split('').join('[\\s._\\-*]?'));
+  const ar = BAD_WORDS.filter(w => !/[a-z]/.test(w)).map(esc);
+  return new RegExp('(^|[^a-z0-9])(' + lat.join('|') + ')(?![a-z])|(^|[^\\u0600-\\u06FF])(' + ar.join('|') + ')(?![\\u0600-\\u06FF])', 'i');
+})();
+function isBlocked(text){
+  const t = normTxt(text);
+  if (BAD_RE.test(t)) return true;
+  const urls = String(text || '').match(/(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?:\/\S*)?/gi) || [];
+  return urls.some(u => { try { return BAD_DOMAINS.test(new URL(/^https?:/i.test(u) ? u : 'https://' + u).hostname + '.'); } catch(e){ return false; } });
+}
+const BLOCK_MSG = '🚫 هذا المحتوى غير مسموح هنا — المحتوى الإباحي محظور.';
+
+/* ================== screen protection ================== */
+// Real protection only exists in the Android app (the system blocks screenshots, recording and AI assistants).
+// Browsers cannot block screenshots, so here: blur when the page loses focus, wipe Print Screen, watermark, tell the friend.
+function shield(on){ document.documentElement.classList.toggle('shield', !!on && !window.CinemaNative && $('#app') && !$('#app').hidden); }
+window.addEventListener('blur', () => setTimeout(() => { if (document.activeElement && document.activeElement.tagName === 'IFRAME') return; shield(true); }, 0)); // clicking inside YouTube/Instagram is fine
+window.addEventListener('focus', () => shield(false));
+document.addEventListener('visibilitychange', () => shield(document.visibilityState !== 'visible'));
+let shotAt = 0;
+function shotAttempt(){ if (Date.now() - shotAt < 2500) return; shotAt = Date.now(); shield(true); setTimeout(() => shield(!document.hasFocus()), 1500); try { navigator.clipboard.writeText(' ').catch(() => {}); } catch(_){} send({t:'shot'}); toast('🛡️ تصوير الشاشة غير مسموح — تم إخبار صديقك', 3500); }
+document.addEventListener('keydown', e => {
+  const k = (e.key || '').toLowerCase();
+  if (k === 'printscreen' || (e.shiftKey && (e.metaKey || e.ctrlKey) && ['3','4','5','s'].includes(k)) || (e.metaKey && e.shiftKey && k === 's')){ e.preventDefault(); shotAttempt(); }
+}, true);
+document.addEventListener('keyup', e => { if ((e.key || '').toLowerCase() === 'printscreen') shotAttempt(); }, true);
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('video,#stage,.side')) e.preventDefault(); });
+window.__cinemaShot = () => send({t:'shot'}); // called by the Android app when the system reports a screenshot
+function drawWatermark(){
+  const w = $('#wm'); if (!w) return;
+  const line = ('🔒 ' + (S.name || '') + ' · ' + (S.remoteName || '') + ' · ' + new Date().toLocaleDateString('ar') + '     ').repeat(8);
+  w.textContent = ''; for (let i = 0; i < 26; i++){ const d = document.createElement('div'); d.textContent = line; w.appendChild(d); }
+}
+
+/* ================== shared countdown ================== */
+let cdTimer = null;
+function beep(f, d){ try { const ac = getAC(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.22, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.start(); o.stop(ac.currentTime + d); } catch(_){} }
+function countdown(kind, from){
+  clearInterval(cdTimer); let n = 3; const ov = $('#cdOv'), b = $('#cdNum');
+  ov.hidden = false; b.className = ''; b.textContent = n; beep(660, .15);
+  cdTimer = setInterval(() => {
+    n--;
+    if (n > 0){ b.textContent = n; beep(660, .15); return; }
+    clearInterval(cdTimer); b.className = 'go'; b.textContent = kind === 'pause' ? '⏸ أوقفا الآن!' : '▶ شغّلا الآن!'; beep(990, .35);
+    if (kind === 'pause' && S.nf) S.nf.paused = true; if (kind === 'play' && S.nf){ S.nf.paused = false; S.nf.base = Date.now() - S.nf.elapsed * 1000; }
+    setTimeout(() => ov.hidden = true, 1400);
+  }, 1000);
+  if (from !== 'them') send({t:'cd', a:kind});
+  else toast(`⏱️ ${S.remoteName} بدأ العدّ التنازلي`, 1500);
+}
+
+/* ================== Instagram & Netflix together ================== */
+function igParse(s){
+  const m = String(s || '').match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]{5,40})/i);
+  return m ? {type: m[1].toLowerCase() === 'reels' ? 'reel' : m[1].toLowerCase(), code: m[2]} : null;
+}
+function nfParse(s){
+  s = String(s || '').trim(); if (!s) return null;
+  const m = s.match(/netflix\.com\/(?:[a-z-]+\/)?(watch|title)\/(\d{4,12})/i);
+  if (m) return {id: m[2], title: ''};
+  if (/^https?:/i.test(s)) return null;
+  return {id: '', title: s.slice(0, 80)};
+}
+function extOpen(kind, data, by){
+  if (S.sharing) stopShare(true);
+  if (S.sharer === 'them') clearMovie();
+  if (S.ext) extClose();
+  S.ext = {kind, data}; S.sharer = by; S.sharing = by === 'me' ? kind : null;
+  S.movieName = kind === 'ig' ? 'انستغرام' : (data.title || 'نتفلكس');
+  const box = $('#ext'); box.textContent = ''; box.hidden = false;
+  if (kind === 'ig'){
+    const f = document.createElement('iframe');
+    f.src = 'https://www.instagram.com/' + data.type + '/' + encodeURIComponent(data.code) + '/embed/';
+    f.allow = 'autoplay; encrypted-media; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.loading = 'eager';
+    box.appendChild(f);
+  } else {
+    S.nf = {base: Date.now(), elapsed: 0, paused: true};
+    const c = document.createElement('div'); c.className = 'nfcard';
+    c.innerHTML = '<div class="logo">NETFLIX</div><div class="t" id="nfT"></div><div class="clock" id="nfClock">0:00</div>'
+      + '<div class="row"><a class="btn white" id="nfOpen" target="_blank" rel="noopener" style="text-decoration:none">افتح في نتفلكس ↗</a></div>'
+      + '<div class="row"><button class="btn white" id="nfPlay">▶ 3-2-1 شغّلا معاً</button><button class="btn line" id="nfPause">⏸ أوقفا معاً</button></div>'
+      + '<form class="row" id="nfAtForm"><input class="inp" id="nfAt" placeholder="0:42:10" dir="ltr" style="width:120px;text-align:center"><button class="btn line" type="submit">أنا عند هذا الوقت</button></form>'
+      + '<small>كل واحد يفتح نتفلكس بحسابه (على الهاتف أو تبويب آخر) ويختار نفس الحلقة، ثم اضغطا "3-2-1" فيظهر العدّ عندكما معاً. المكالمة والكاميرا تبقى شغّالة هنا. نتفلكس يمنع مشاركة الشاشة لذلك تظهر سوداء.</small>';
+    box.appendChild(c);
+    $('#nfT').textContent = data.title || 'شاهدا نتفلكس معاً';
+    $('#nfOpen').href = data.id ? 'https://www.netflix.com/title/' + data.id : 'https://www.netflix.com/search?q=' + encodeURIComponent(data.title || '');
+    $('#nfPlay').onclick = () => countdown('play');
+    $('#nfPause').onclick = () => countdown('pause');
+    $('#nfAtForm').onsubmit = e => { e.preventDefault(); const v = $('#nfAt').value.trim(); if (!/^\d{1,2}(:\d{2}){1,2}$/.test(v)) return toast('اكتب الوقت هكذا: 0:42:10'); send({t:'nfAt', v}); toast('📍 أرسلت وقتك لصديقك'); };
+  }
+  onMovieChanged();
+}
+function extClose(){
+  if (!S.ext) return;
+  const k = S.ext.kind; S.ext = null; S.nf = null;
+  $('#ext').textContent = ''; $('#ext').hidden = true;
+  if (S.sharing === k) S.sharing = null;
+}
+function extStart(kind, data){
+  extOpen(kind, data, 'me');
+  send({t:'movieStart', kind, data});
+  if (!S.conn?.open) toast('ℹ️ سيظهر عند صديقك فور اتصاله');
+}
+setInterval(() => {
+  const n = S.nf; if (!n) return;
+  if (!n.paused) n.elapsed = (Date.now() - n.base) / 1000;
+  const el = $('#nfClock'); if (el) el.textContent = fmt(n.elapsed);
+}, 500);
+function openExtPanel(kind){
+  S.extPanelKind = kind;
+  $('#extTitle').textContent = kind === 'ig' ? '📸 انستغرام معاً' : '🍿 نتفلكس معاً';
+  $('#extHelp').textContent = kind === 'ig'
+    ? 'الصق رابط ريل أو منشور من انستغرام (من زر المشاركة ← نسخ الرابط). يظهر عندكما معاً على الشاشة، واستخدما ⏱️ العدّ التنازلي لتشغيله في نفس اللحظة.'
+    : 'الصق رابط الفلم أو المسلسل من نتفلكس، أو اكتب اسمه. يظهر لكما زر يفتحه في نتفلكس، وعدّ تنازلي مشترك للتشغيل والإيقاف معاً.';
+  $('#extIn').placeholder = kind === 'ig' ? 'https://www.instagram.com/reel/…' : 'رابط نتفلكس أو اسم الفلم';
+  $('#extIn').dir = kind === 'ig' ? 'ltr' : 'auto';
+  $('#extErr').textContent = ''; $('#extIn').value = '';
+  togglePanel('#extPanel'); if (!$('#extPanel').hidden) $('#extIn').focus();
+}
+
+/* ================== our pet ================== */
+const PET_KINDS = [['cat','🐱','قطة'],['dog','🐶','كلب'],['bunny','🐰','أرنب'],['fox','🦊','ثعلب'],['panda','🐼','باندا'],['hamster','🐹','هامستر'],['penguin','🐧','بطريق'],['chick','🐥','كتكوت']];
+const PET_LEVELS = ['تعارف 👋','أصدقاء 🤝','مقرّبون 🤗','يحبكما 💗','عائلة 🏡','لا يفارقكما 💞','حب لا ينتهي 💖'];
+const PET_STEP = 60; // love points per level
+const ls = {get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(_){ return null; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_){} }};
+S.uid = ls.get('cinema-uid') || (() => { const u = Math.random().toString(36).slice(2, 12); ls.set('cinema-uid', u); return u; })();
+const petKey = () => 'cinema-pet:' + (S.remoteUid ? [S.uid, S.remoteUid].sort().join('-') : 'solo-' + S.uid);
+let pet = null, petTapAt = 0;
+function petLoad(){ pet = ls.get(petKey()); petRender(); }
+function petDecay(p){
+  const now = Date.now(), h = Math.max(0, (now - (p.tick || now)) / 3600e3);
+  p.food = Math.max(0, p.food - h * 5); p.joy = Math.max(0, p.joy - h * 4); p.tick = now; return p;
+}
+function petSave(share = true){ pet.ts = Date.now(); ls.set(petKey(), pet); if (share) send({t:'pet', p:pet}); petRender(); }
+function petMerge(o){
+  if (!o || typeof o !== 'object' || !PET_KINDS.some(k => k[0] === o.kind)) return;
+  const clean = {kind:o.kind, name:String(o.name || '').slice(0, 16), love:Math.max(0, +o.love || 0), food:Math.min(100, Math.max(0, +o.food || 0)), joy:Math.min(100, Math.max(0, +o.joy || 0)), tick:+o.tick || Date.now(), ts:+o.ts || 0, born:+o.born || Date.now()};
+  if (!pet || clean.ts > (pet.ts || 0)) pet = Object.assign(clean, {love: Math.max(clean.love, pet ? pet.love : 0)});
+  else pet.love = Math.max(pet.love, clean.love);
+  ls.set(petKey(), pet); petRender();
+}
+function petGain(love, food = 0, joy = 0, emoji = '💗'){
+  if (!pet) return;
+  petDecay(pet);
+  const mood = (pet.food < 20 || pet.joy < 20) ? 0.5 : 1;   // a hungry/bored pet loves a bit slower
+  const together = S.conn?.open ? 1 : 0.5;
+  pet.love += love * mood * together; pet.food = Math.min(100, pet.food + food); pet.joy = Math.min(100, pet.joy + joy);
+  petSave(); petFx(emoji);
+}
+function petFx(emoji){
+  const e = $('#petEmoji'); if (e){ e.classList.remove('bounce'); void e.offsetWidth; e.classList.add('bounce'); }
+  const st = $('#petStage'); if (st && !$('#petPanel').hidden){ for (let i = 0; i < 3; i++){ const h = document.createElement('span'); h.className = 'heartFly'; h.textContent = emoji;
+    h.style.left = (35 + Math.random() * 30) + '%'; h.style.top = '45%'; h.style.animationDelay = (i * .15) + 's'; st.appendChild(h); setTimeout(() => h.remove(), 1800); } }
+  const mini = $('#petMini'); if (mini){ mini.style.transform = 'scale(1.35)'; setTimeout(() => mini.style.transform = '', 300); }
+}
+function petRender(){
+  const has = !!pet; $('#petNew').hidden = has; $('#petHome').hidden = !has;
+  const mini = $('#petMini');
+  if (!has){ if (mini) mini.hidden = true; return; }
+  petDecay(pet);
+  const k = PET_KINDS.find(x => x[0] === pet.kind) || PET_KINDS[0];
+  const lvl = Math.floor(pet.love / PET_STEP), inLvl = pet.love % PET_STEP;
+  $('#petEmoji').textContent = k[1]; $('#petEmoji').classList.toggle('sad', pet.food < 20 || pet.joy < 20);
+  $('#petNameTxt').textContent = (pet.name || k[2]) + ' ' + '❤️'.repeat(Math.min(5, lvl + 1));
+  $('#petLvlTxt').textContent = 'المستوى ' + (lvl + 1) + ' — ' + PET_LEVELS[Math.min(PET_LEVELS.length - 1, lvl)] + ' · ' + Math.floor(inLvl) + '/' + PET_STEP + ' 💕';
+  $('#petLoveBar').style.width = (inLvl / PET_STEP * 100) + '%';
+  $('#petFood').style.width = pet.food + '%'; $('#petJoy').style.width = pet.joy + '%';
+  $('#petTip').textContent = pet.food < 20 ? '😿 ' + (pet.name || k[2]) + ' جائع! أطعماه.' : pet.joy < 20 ? '🥺 يشعر بالملل، العبا معه.'
+    : S.conn?.open ? '💞 كل دقيقة تقضيانها معاً هنا تزيد حبه لكما.' : 'ℹ️ يكبر حبه أسرع عندما تكونان معاً في الغرفة.';
+  if (mini){ mini.hidden = false; mini.textContent = k[1]; mini.title = pet.name || k[2]; }
+}
+function petBuildPicker(){
+  const box = $('#petPick'); box.textContent = '';
+  PET_KINDS.forEach(([id, em, nm], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = em; b.title = nm; b.dataset.k = id; if (!i) b.classList.add('on');
+    b.onclick = () => { box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }; box.appendChild(b); });
+}
+setInterval(() => { if (pet && S.conn?.open && document.visibilityState === 'visible'){ petGain(1, 0, 0, '💞'); } }, 60e3); // time together
+setInterval(() => { if (pet && (S.yt || S.ext || S.sharer) && S.conn?.open) petGain(0.5, 0, 2, '🍿'); }, 120e3); // watching together
+
+/* ---------- couple questions ---------- */
+const QUESTIONS = ['ما أول شيء لفت انتباهك في الآخر؟','لو سافرنا غداً، إلى أين تختار؟','ما أجمل ذكرى بيننا حتى الآن؟','ما الفلم الذي تريد أن نشاهده معاً قريباً؟','ما الأكلة التي تذكّرك بالطفولة؟','ما الشيء الذي يجعلك تبتسم فوراً؟','لو كان لنا يوم كامل بدون هاتف، ماذا نفعل؟','ما أغنية تذكّرك بي؟','ما حلم تريد تحقيقه هذه السنة؟','ما أكثر صفة تحبها في الآخر؟','ما الشيء الذي تتمنى أن نتعلمه معاً؟','لو كنت حيواناً، ماذا ستكون ولماذا؟','ما أطرف موقف حصل لك هذا الأسبوع؟','ما الهدية التي تتمنى أن تحصل عليها؟','ما الذي يجعلك تشعر بالراحة؟','ما أفضل نصيحة سمعتها في حياتك؟','لو استطعت العيش في أي مدينة، أين؟','ما المسلسل الذي لا تمل من إعادته؟','ما الشيء الصغير الذي يفرحك كثيراً؟','ما الذي تحب أن نفعله في عطلة نهاية الأسبوع؟','ما أكثر شيء تفتقده عندما نكون بعيدين؟','ما العادة التي تريد أن تبدأها؟','ما أول ذكرى تتذكرها من طفولتك؟','ما الذي يميز يومك المثالي؟','ما الشيء الذي لا يعرفه أحد عنك؟'];
+let qState = null;
+function qShow(){
+  if (!qState){ return; }
+  $('#qTxt').textContent = QUESTIONS[qState.i % QUESTIONS.length];
+  $('#qForm').hidden = qState.mine != null; const a = $('#qAns'); a.textContent = '';
+  const line = (who, txt) => { const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = who + ': '; d.append(b, document.createTextNode(txt)); a.appendChild(d); };
+  if (qState.mine != null && qState.theirs != null){ line('أنت', qState.mine); line(S.remoteName, qState.theirs); }
+  else if (qState.mine != null) a.textContent = '✅ أجبت — بانتظار إجابة ' + S.remoteName + '…';
+  else if (qState.theirs != null) a.textContent = '✍️ ' + S.remoteName + ' أجاب — أجب أنت لترى إجابته.';
+}
+function qNew(i, from){ qState = {i, mine:null, theirs:null}; qShow(); if (from !== 'them') send({t:'q', i}); else toast('💬 ' + S.remoteName + ' اختار سؤالاً جديداً لكما', 2500); }
 
 /* ================== subtitles ================== */
 const tsec = s => { const p = s.replace(',', '.').split(':').map(Number); return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p[0]*60 + p[1]; };
@@ -1239,6 +1612,8 @@ function addChat(text, who){
   d.appendChild(document.createTextNode(text));
   const yl = ytParse(text);
   if (yl){ const b = document.createElement('button'); b.className = 'ytgo'; b.textContent = '▶️ شاهداه معاً هنا'; b.onclick = () => ytStart(yl.id, yl.t); d.appendChild(b); }
+  const il = igParse(text); if (il && !yl){ const b = document.createElement('button'); b.className = 'ytgo'; b.textContent = '📸 افتحاه معاً هنا'; b.onclick = () => extStart('ig', il); d.appendChild(b); }
+  const nl = /netflix\.com/i.test(text) && nfParse((text.match(/\S*netflix\.com\S*/i) || [''])[0]); if (nl && nl.id){ const b = document.createElement('button'); b.className = 'ytgo'; b.textContent = '🍿 شاهداه معاً'; b.onclick = () => extStart('nf', nl); d.appendChild(b); }
   $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9;
   if (who === 'them' && $('#chat').hidden){ S.unread++; $('#unread').textContent = S.unread; $('#unread').hidden = false; toast(`💬 ${S.remoteName}: ${text.slice(0, 60)}`); }
 }
@@ -1434,6 +1809,7 @@ async function enterApp(){
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) $('#secBanner').hidden = false;
   if (!navigator.mediaDevices?.getDisplayMedia){ $('#screenBtn').dataset.tip = 'مشاركة شاشة الهاتف'; }
   if (S.isHost) addSys('تم إنشاء الغرفة. أرسل الكود ' + S.code + ' لصديقك.');
+  petBuildPicker(); petLoad(); drawWatermark();
 }
 
 async function start(mode){
@@ -1464,12 +1840,12 @@ document.querySelectorAll('#lobbySeg button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#lobbySeg button').forEach(x => x.classList.toggle('on', x === b)); $('#lobbyQ').value = b.dataset.q; });
 
 // dock icons
-setIc($('#setBtn'), 'set'); setIc($('#fileBtn'), 'film'); setIc($('#ytBtn'), 'yt'); setIc($('#mixBtn'), 'vol'); setIc($('#screenBtn'), 'screen'); setIc($('#stopBtn'), 'stop');
+setIc($('#setBtn'), 'set'); setIc($('#fileBtn'), 'film'); setIc($('#ytBtn'), 'yt'); setIc($('#mixBtn'), 'vol'); setIc($('#moreBtn'), 'more'); setIc($('#petBtn'), 'paw'); setIc($('#screenBtn'), 'screen'); setIc($('#stopBtn'), 'stop');
 setIc($('#playBtn'), 'play'); setIc($('#reactBtn'), 'smile'); setIc($('#chatBtn'), 'chat');
 setIc($('#fsBtn'), 'fs'); setIc($('#leaveBtn'), 'leave');
 EMOJIS.forEach(e => { const b = document.createElement('button'); b.textContent = e; b.onclick = () => sendReact(e); $('#reactbar').appendChild(b); });
 
-const PANELS = ['#settings', '#reactbar', '#chat', '#diag', '#shareHelp', '#ytPanel', '#mixPanel'];
+const PANELS = ['#settings', '#reactbar', '#chat', '#diag', '#shareHelp', '#ytPanel', '#mixPanel', '#moreMenu', '#extPanel', '#petPanel'];
 $('#shareHelpClose').onclick = () => $('#shareHelp').hidden = true;
 if (/iPhone|iPad|iPod/.test(navigator.userAgent)) $('#shOptApp').hidden = true;
 $('#shOptFile').onclick = $('#shOptRec').onclick = () => { $('#shareHelp').hidden = true; $('#fileIn').click(); };
@@ -1486,11 +1862,11 @@ $('#diagCopy').onclick = async () => { await runDiag(); try { await navigator.cl
 $('#reactBtn').onclick = () => togglePanel('#reactbar');
 $('#chatBtn').onclick = () => { togglePanel('#chat'); if (!$('#chat').hidden){ S.unread = 0; $('#unread').hidden = true; $('#chatIn').focus(); } };
 $('#chatClose').onclick = () => $('#chat').hidden = true;
-$('#chatForm').onsubmit = e => { e.preventDefault(); const x = $('#chatIn').value.trim(); if (!x) return; addChat(x, 'me'); send({t:'chat', x}); $('#chatIn').value = ''; };
+$('#chatForm').onsubmit = e => { e.preventDefault(); const x = $('#chatIn').value.trim(); if (!x) return; if (isBlocked(x)){ toast(BLOCK_MSG, 4000); return; } addChat(x, 'me'); send({t:'chat', x}); $('#chatIn').value = ''; };
 $('#fileBtn').onclick = $('#phFile').onclick = () => { if (!S.conn?.open) toast('ℹ️ سيبدأ البث لصديقك فور اتصاله'); $('#fileIn').click(); };
 $('#fileIn').onchange = e => { const f = e.target.files[0]; if (f) startFileShare(f); e.target.value = ''; };
 $('#screenBtn').onclick = $('#phScreen').onclick = () => navigator.mediaDevices?.getDisplayMedia ? startScreenShare() : togglePanel('#shareHelp');
-$('#stopBtn').onclick = () => { if (S.yt && S.sharer === 'them'){ send({t:'movieStop'}); clearMovie(); } else stopShare(false); };
+$('#stopBtn').onclick = () => { if ((S.yt || S.ext) && S.sharer === 'them'){ send({t:'movieStop'}); clearMovie(); } else stopShare(false); };
 $('#ytBtn').onclick = $('#phYt').onclick = () => { togglePanel('#ytPanel'); $('#ytErr').textContent = ''; if (!$('#ytPanel').hidden) $('#ytIn').focus(); };
 $('#ytForm').onsubmit = e => {
   e.preventDefault(); $('#ytErr').textContent = '';
@@ -1507,6 +1883,35 @@ $('#mixVoice').addEventListener('input', e => mixSet('#voiceVol', e.target.value
 $('#mixVidMute').onclick = () => mixMute('#vol');
 $('#mixVoiceMute').onclick = () => mixMute('#voiceVol');
 $('#mixDiag').onclick = () => { togglePanel('#diag'); runDiag(); };
+$('#spkTest').onclick = speakerTest;
+$('#moreBtn').onclick = () => togglePanel('#moreMenu');
+$('#petBtn').onclick = $('#petMini').onclick = $('#miPet').onclick = () => { petRender(); togglePanel('#petPanel'); };
+$('#miQ').onclick = () => { petRender(); togglePanel('#petPanel'); if (!pet){ toast('اختارا حيواناً أولاً، ثم الأسئلة تحته 💕'); } else $('#qCard').scrollIntoView({block:'nearest'}); };
+$('#petClose').onclick = () => $('#petPanel').hidden = true;
+$('#miIg').onclick = () => openExtPanel('ig');
+$('#miNf').onclick = () => openExtPanel('nf');
+$('#miYt').onclick = () => $('#ytBtn').click();
+$('#miCd').onclick = () => { $('#moreMenu').hidden = true; countdown('play'); };
+$('#extForm').onsubmit = e => {
+  e.preventDefault(); const v = $('#extIn').value.trim(); $('#extErr').textContent = '';
+  if (isBlocked(v)){ $('#extErr').textContent = BLOCK_MSG; return; }
+  if (S.extPanelKind === 'ig'){ const r = igParse(v); if (!r){ $('#extErr').textContent = 'هذا ليس رابط ريل أو منشور من انستغرام'; return; } $('#extPanel').hidden = true; extStart('ig', r); }
+  else { const r = nfParse(v); if (!r){ $('#extErr').textContent = 'الصق رابطاً من نتفلكس أو اكتب اسم الفلم'; return; } $('#extPanel').hidden = true; extStart('nf', r); }
+};
+$('#petCreate').onclick = () => {
+  const k = $('#petPick .on')?.dataset.k || 'cat', nm = $('#petNameIn').value.trim().slice(0, 16);
+  if (isBlocked(nm)){ toast(BLOCK_MSG); return; }
+  pet = {kind:k, name:nm, love:0, food:80, joy:80, tick:Date.now(), born:Date.now(), ts:0}; petSave(); petFx('💗');
+  addSys('🐾 تبنّيتما ' + (nm || PET_KINDS.find(x => x[0] === k)[2]) + '!');
+};
+$('#petFeed').onclick = () => { if (pet.food > 95){ toast('😺 شبعان الآن!', 1500); return; } petGain(2, 30, 3, '🍗'); send({t:'petFx', e:'🍗'}); };
+$('#petPlay').onclick = () => { petGain(3, -5, 25, '🧶'); send({t:'petFx', e:'🧶'}); };
+$('#petPat').onclick = $('#petEmoji').onclick = () => { const now = Date.now(); if (now - petTapAt < 4000){ petFx('💗'); return; } petTapAt = now; petGain(1, 0, 8, '💗'); send({t:'petFx', e:'💗'}); };
+$('#petReset').onclick = () => { if (!confirm('تغيير الحيوان؟ سيبدأ الحب من جديد.')) return; pet = null; ls.set(petKey(), null); send({t:'pet', p:null, reset:1}); petRender(); };
+$('#qNew').onclick = () => qNew(Math.floor(Math.random() * QUESTIONS.length));
+$('#qForm').onsubmit = e => { e.preventDefault(); const x = $('#qIn').value.trim(); if (!x || !qState) return; if (isBlocked(x)){ toast(BLOCK_MSG); return; }
+  qState.mine = x; $('#qIn').value = ''; send({t:'qa', i:qState.i, x}); qShow(); if (qState.theirs != null) petGain(2, 0, 5, '💬'); };
+$('#duckToggle').onchange = e => { duckOn = e.target.checked; if (!duckOn){ duckQuietAt = 0; duckGain = 1; applyVideoVolume(); } };
 $('#ytPaste').onclick = async () => {
   try { const x = (await navigator.clipboard.readText()).trim(); $('#ytIn').value = x; $('#ytIn').dispatchEvent(new Event('input')); if (x) $('#ytForm').requestSubmit(); else $('#ytErr').textContent = 'الحافظة فارغة'; }
   catch(e){ $('#ytErr').textContent = 'المتصفح لم يسمح باللصق — اضغط مطوّلاً على الخانة واختر لصق'; $('#ytIn').focus(); }
@@ -1514,7 +1919,7 @@ $('#ytPaste').onclick = async () => {
 $('#playBtn').onclick = togglePlay;
 $('#seek').addEventListener('input', e => { seeking = true; const t = curTimes(); $('#timeTxt').textContent = fmt(e.target.value/1000 * t.d) + ' / ' + fmt(t.d); e.target.style.setProperty('--p', e.target.value/10 + '%'); });
 $('#seek').addEventListener('change', e => { seeking = false; seekTo(e.target.value/1000 * curTimes().d); });
-$('#vol').addEventListener('input', e => { movie.volume = +e.target.value; try { S.yt?.ready && S.yt.player.setVolume(Math.round(e.target.value * 100)); } catch(_){} e.target.style.setProperty('--p', e.target.value*100 + '%'); }); $('#vol').style.setProperty('--p', '100%');
+$('#vol').addEventListener('input', e => { applyVideoVolume(); e.target.style.setProperty('--p', e.target.value*100 + '%'); }); $('#vol').style.setProperty('--p', '100%');
 $('#voiceVol').addEventListener('input', e => { remoteVid.volume = +e.target.value; e.target.style.setProperty('--p', e.target.value*100 + '%'); }); $('#voiceVol').style.setProperty('--p', '100%');
 $('#fsBtn').onclick = () => setTheatre(!$('#app').classList.contains('theatre'));
 const leave = () => { if (!confirm('مغادرة الغرفة؟')) return; S.left = true; stopShare(false);
