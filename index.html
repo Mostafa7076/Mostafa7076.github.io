@@ -233,6 +233,8 @@ html.shield #shieldNote{display:grid}
 #cdOv b{font-size:min(38vw,220px);font-weight:900;text-shadow:0 8px 40px rgba(0,0,0,.6)}
 #cdOv b.go{font-size:min(12vw,64px)}
 #moreMenu{bottom:84px;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nfsteps{margin:0 0 10px;padding-inline-start:20px;font-size:13px;line-height:1.8;color:var(--muted)}
+.nfsteps b{color:var(--fg,#fff)}
 #moreMenu h3{grid-column:1/-1;font-size:15px;font-weight:800}
 #moreMenu button.mi{padding:14px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800;font-size:14px;display:flex;flex-direction:column;gap:4px;align-items:center}
 #moreMenu button.mi small{font-weight:500;font-size:11px;color:var(--muted)}
@@ -355,7 +357,7 @@ html.shield #shieldNote{display:grid}
           <div class="big" id="phTitle">بانتظار صديقك…</div>
           <div class="code" id="phCode">------</div>
           <div class="muted" id="phSub">أرسل له الكود أو الرابط من البطاقة بالأعلى</div>
-          <div class="acts"><button class="btn white" id="phFile">🎬 اختر فلماً</button><button class="btn line" id="phYt">▶️ يوتيوب معاً</button><button class="btn line" id="phScreen">🖥️ شارك الشاشة</button></div>
+          <div class="acts"><button class="btn white" id="phFile">🎬 اختر فلماً</button><button class="btn line" id="phYt">▶️ يوتيوب معاً</button><button class="btn line" id="phNf">🍿 نتفلكس معاً</button><button class="btn line" id="phScreen">🖥️ شارك الشاشة</button></div>
         </div>
         <div id="subtitle"></div>
       </div>
@@ -459,6 +461,10 @@ html.shield #shieldNote{display:grid}
   <div id="extPanel" class="panel" hidden>
     <h3 id="extTitle"></h3>
     <p id="extHelp"></p>
+    <div id="nfSteps" hidden>
+      <ol class="nfsteps"><li><b>سجّل الدخول</b> في موقع نتفلكس الرسمي (يفتح في Chrome أو Safari أو تطبيق نتفلكس). اكتب الإيميل والباسورد هناك فقط، وليس في هذا الموقع.</li><li>اختر الفلم نفسه، والصق رابطه أو اسمه هنا (اختياري).</li><li>اضغطا <b>3-2-1</b> فيبدأ عندكما في نفس اللحظة، والمكالمة شغّالة هنا.</li></ol>
+      <a class="btn white" id="nfLogin" href="https://www.netflix.com/login" target="_blank" rel="noopener" style="text-decoration:none;display:block;text-align:center;margin-bottom:10px">🔑 سجّل الدخول في نتفلكس ↗</a>
+    </div>
     <form id="extForm" style="display:flex;gap:8px"><input class="inp" id="extIn" autocomplete="off" dir="ltr"><button class="btn white" type="submit">افتح</button></form>
     <div id="extErr" style="font-size:12.5px;color:#ff9b9b;min-height:1em"></div>
   </div>
@@ -1478,13 +1484,13 @@ function extOpen(kind, data, by){
     S.nf = {base: Date.now(), elapsed: 0, paused: true};
     const c = document.createElement('div'); c.className = 'nfcard';
     c.innerHTML = '<div class="logo">NETFLIX</div><div class="t" id="nfT"></div><div class="clock" id="nfClock">0:00</div>'
-      + '<div class="row"><a class="btn white" id="nfOpen" target="_blank" rel="noopener" style="text-decoration:none">افتح في نتفلكس ↗</a></div>'
+      + '<div class="row"><a class="btn line" href="https://www.netflix.com/login" target="_blank" rel="noopener" style="text-decoration:none">🔑 تسجيل الدخول</a><a class="btn white" id="nfOpen" target="_blank" rel="noopener" style="text-decoration:none">افتح في نتفلكس ↗</a></div>'
       + '<div class="row"><button class="btn white" id="nfPlay">▶ 3-2-1 شغّلا معاً</button><button class="btn line" id="nfPause">⏸ أوقفا معاً</button></div>'
       + '<form class="row" id="nfAtForm"><input class="inp" id="nfAt" placeholder="0:42:10" dir="ltr" style="width:120px;text-align:center"><button class="btn line" type="submit">أنا عند هذا الوقت</button></form>'
       + '<small>كل واحد يفتح نتفلكس بحسابه (على الهاتف أو تبويب آخر) ويختار نفس الحلقة، ثم اضغطا "3-2-1" فيظهر العدّ عندكما معاً. المكالمة والكاميرا تبقى شغّالة هنا. نتفلكس يمنع مشاركة الشاشة لذلك تظهر سوداء.</small>';
     box.appendChild(c);
     $('#nfT').textContent = data.title || 'شاهدا نتفلكس معاً';
-    $('#nfOpen').href = data.id ? 'https://www.netflix.com/title/' + data.id : 'https://www.netflix.com/search?q=' + encodeURIComponent(data.title || '');
+    $('#nfOpen').href = data.id ? 'https://www.netflix.com/title/' + data.id : data.title ? 'https://www.netflix.com/search?q=' + encodeURIComponent(data.title) : 'https://www.netflix.com/browse';
     $('#nfPlay').onclick = () => countdown('play');
     $('#nfPause').onclick = () => countdown('pause');
     $('#nfAtForm').onsubmit = e => { e.preventDefault(); const v = $('#nfAt').value.trim(); if (!/^\d{1,2}(:\d{2}){1,2}$/.test(v)) return toast('اكتب الوقت هكذا: 0:42:10'); send({t:'nfAt', v}); toast('📍 أرسلت وقتك لصديقك'); };
@@ -1512,9 +1518,11 @@ function openExtPanel(kind){
   $('#extTitle').textContent = kind === 'ig' ? '📸 انستغرام معاً' : '🍿 نتفلكس معاً';
   $('#extHelp').textContent = kind === 'ig'
     ? 'الصق رابط ريل أو منشور من انستغرام (من زر المشاركة ← نسخ الرابط). يظهر عندكما معاً على الشاشة، واستخدما ⏱️ العدّ التنازلي لتشغيله في نفس اللحظة.'
-    : 'الصق رابط الفلم أو المسلسل من نتفلكس، أو اكتب اسمه. يظهر لكما زر يفتحه في نتفلكس، وعدّ تنازلي مشترك للتشغيل والإيقاف معاً.';
+    : 'كل واحد يشاهد بحسابه في نتفلكس، وهذا الموقع يجعلكما تشغّلان وتوقفان في نفس اللحظة مع المكالمة والكاميرا.';
   $('#extIn').placeholder = kind === 'ig' ? 'https://www.instagram.com/reel/…' : 'رابط نتفلكس أو اسم الفلم';
   $('#extIn').dir = kind === 'ig' ? 'ltr' : 'auto';
+  $('#nfSteps').hidden = kind !== 'nf';
+  $('#extForm button').textContent = kind === 'nf' ? 'ابدأ' : 'افتح';
   $('#extErr').textContent = ''; $('#extIn').value = '';
   togglePanel('#extPanel'); if (!$('#extPanel').hidden) $('#extIn').focus();
 }
@@ -1889,14 +1897,14 @@ $('#petBtn').onclick = $('#petMini').onclick = $('#miPet').onclick = () => { pet
 $('#miQ').onclick = () => { petRender(); togglePanel('#petPanel'); if (!pet){ toast('اختارا حيواناً أولاً، ثم الأسئلة تحته 💕'); } else $('#qCard').scrollIntoView({block:'nearest'}); };
 $('#petClose').onclick = () => $('#petPanel').hidden = true;
 $('#miIg').onclick = () => openExtPanel('ig');
-$('#miNf').onclick = () => openExtPanel('nf');
+$('#miNf').onclick = $('#phNf').onclick = () => openExtPanel('nf');
 $('#miYt').onclick = () => $('#ytBtn').click();
 $('#miCd').onclick = () => { $('#moreMenu').hidden = true; countdown('play'); };
 $('#extForm').onsubmit = e => {
   e.preventDefault(); const v = $('#extIn').value.trim(); $('#extErr').textContent = '';
   if (isBlocked(v)){ $('#extErr').textContent = BLOCK_MSG; return; }
   if (S.extPanelKind === 'ig'){ const r = igParse(v); if (!r){ $('#extErr').textContent = 'هذا ليس رابط ريل أو منشور من انستغرام'; return; } $('#extPanel').hidden = true; extStart('ig', r); }
-  else { const r = nfParse(v); if (!r){ $('#extErr').textContent = 'الصق رابطاً من نتفلكس أو اكتب اسم الفلم'; return; } $('#extPanel').hidden = true; extStart('nf', r); }
+  else { const r = v ? nfParse(v) : {id:'', title:''}; if (!r){ $('#extErr').textContent = 'الصق رابطاً من نتفلكس أو اكتب اسم الفلم'; return; } $('#extPanel').hidden = true; extStart('nf', r); }
 };
 $('#petCreate').onclick = () => {
   const k = $('#petPick .on')?.dataset.k || 'cat', nm = $('#petNameIn').value.trim().slice(0, 16);
