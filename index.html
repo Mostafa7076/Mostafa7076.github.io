@@ -1537,7 +1537,7 @@ function extOpen(kind, data, by){
   S.movieName = kind === 'game' ? '🎮 ' + GAMES[data.g][1] : kind === 'reels' ? '📱 ريلز معاً' : kind === 'ig' ? 'انستغرام' : (data.title || 'نتفلكس');
   const box = $('#ext'); box.textContent = ''; box.hidden = false;
   if (kind === 'game') gmOpen(data, by);
-  else if (kind === 'reels') reelsRender();
+  else if (kind === 'reels'){ reelsRender(); if (by === 'me' && data.list.length < 6) setTimeout(reelsMore, 300); }
   else if (kind === 'ig'){
     const f = document.createElement('iframe');
     f.src = 'https://www.instagram.com/' + data.type + '/' + encodeURIComponent(data.code) + '/embed/';
@@ -1720,9 +1720,12 @@ function reelsParse(text){
   const seen = new Set(); return out.filter(x => !seen.has(reelKey(x)) && seen.add(reelKey(x)));
 }
 async function shortsSearch(topic, skip){
-  const items = await ytSearch(topic + ' #shorts') || [];
+  let items = await ytSearch(topic + ' #shorts') || [];
+  if (!items.some(x => x.short)) items = items.concat(await ytSearch(topic + ' shorts') || []);
   const isShortLen = l => /^(0:)?[0-5]?\d$|^1:[0-2]\d$/.test(l || '');
+  const secs = l => String(l || '').split(':').reduce((a, b) => a * 60 + (+b || 0), 0);
   let res = items.filter(x => x.short); if (res.length < 3) res = res.concat(items.filter(x => !x.short && isShortLen(x.len)));
+  if (res.length < 3) res = res.concat(items.filter(x => !x.short && !isShortLen(x.len) && secs(x.len) > 0 && secs(x.len) <= 600)); // browser-only fallback: short videos
   return res.filter(x => !isBlocked(x.title + ' ' + (x.ch || '')) && !(skip && skip.has('yt:' + x.id))).map(x => ({s:'yt', id:x.id, title:x.title}));
 }
 function reelsRender(){
@@ -1756,15 +1759,24 @@ function reelsRender(){
   f.className = it.s; fr.appendChild(f);
 }
 let reelsLoading = false;
+const REEL_TOPICS = ['ترند', 'مضحك', 'قطط', 'تحدي', 'مقالب', 'طبخ', 'سفر', 'حيوانات', 'رياضة', 'funny', 'satisfying', 'pets'];
+// one side fetches more reels (the one who opened the feed) so both lists stay in the same order
 async function reelsMore(){
-  const d = S.ext?.data; if (!d || !d.topic || reelsLoading || S.ext.kind !== 'reels') return;
+  const d = S.ext?.data; if (!d || reelsLoading || S.ext.kind !== 'reels') return;
+  if (S.sharer !== 'me' && S.conn?.open){ send({t:'reel', a:'more'}); return; }
   reelsLoading = true;
-  try { const more = (await shortsSearch(d.topic, new Set(d.list.map(reelKey)))).slice(0, 15); if (more.length && S.ext?.data === d) reelsAdd(more, null, true); }
-  catch(_){} finally { reelsLoading = false; }
+  try {
+    const seen = new Set(d.list.map(reelKey));
+    for (let k = 0; k < 4 && S.ext?.data === d; k++){
+      const topic = d.topic && k === 0 ? d.topic : REEL_TOPICS[(d.auto = ((d.auto | 0) + 1)) % REEL_TOPICS.length];
+      const more = (await shortsSearch(topic, seen)).slice(0, 15);
+      if (more.length && S.ext?.data === d){ reelsAdd(more, null, true); break; }
+    }
+  } catch(_){} finally { reelsLoading = false; }
 }
 function reelsGo(i, mine){
   const d = S.ext?.data; if (!d || !Number.isInteger(i)) return;
-  if (i < 0 || i >= d.list.length){ if (mine && i >= d.list.length) toast(d.topic ? '⏳ أجلب ريلز أكثر…' : '➕ أضف ريلز أكثر', 1500); if (mine && d.topic) reelsMore(); return; }
+  if (i < 0 || i >= d.list.length){ if (mine && i >= d.list.length){ toast('⏳ أجلب ريلز أكثر…', 1500); reelsMore(); } return; }
   d.i = i; reelsRender();
   if (mine) send({t:'reel', a:'go', i});
   if (d.i >= d.list.length - 3) reelsMore();
@@ -1797,6 +1809,7 @@ async function reelsFrom(text, starting){
 function reelMsg(m){
   if (!S.ext || S.ext.kind !== 'reels') return;
   if (m.a === 'go' && Number.isInteger(m.i)) reelsGo(m.i, false);
+  else if (m.a === 'more'){ if (S.sharer === 'me') reelsMore(); }
   else if (m.a === 'add'){ const t = typeof m.topic === 'string' && !isBlocked(m.topic) ? m.topic : null; reelsAdd(m.items, t, false); }
 }
 let sharedPending = null;
